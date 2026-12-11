@@ -1,0 +1,229 @@
+/* ============================================
+   cinema.css — 电影感 / 去模板化覆盖层
+   独立文件，删除并从 HTML 移除引用即可回退
+   思路：去掉后台组件感，改成杂志海报语言 + 定向光影
+   ============================================ */
+
+/* ---------- 1. 暗场：弱化科技网格，改成有方向的光束 ---------- */
+.ambient::after { opacity: .28; }
+.ambient::before {
+  background:
+    radial-gradient(70vmax 52vmax at 82% 6%,  rgba(59, 91, 255, .20), transparent 62%),
+    radial-gradient(50vmax 50vmax at 106% 58%, rgba(124, 92, 255, .16), transparent 62%),
+    radial-gradient(42vmax 42vmax at -12% 88%, rgba(77, 232, 255, .07), transparent 66%),
+    radial-gradient(ellipse at 50% 42%, transparent 20%, rgba(0, 0, 0, .74) 100%);
+  filter: blur(2px);
+}
+
+/* ---------- 2. 首屏：海报式构图 ---------- */
+.m-intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 80px !important;
+  padding-bottom: 60px !important;
+}
+.m-intro__eyebrow {
+  font-size: 10px;
+  letter-spacing: .34em;
+  color: var(--ink-3) !important;
+  margin-bottom: 30px;
+}
+.m-intro__name {
+  font-size: clamp(64px, 13vw, 168px) !important;
+  line-height: .86;
+  letter-spacing: -.05em;
+}
+.m-intro__role {
+  font-size: clamp(16px, 2vw, 23px) !important;
+  font-weight: 400 !important;
+  color: var(--ink-2) !important;
+  letter-spacing: .03em;
+  margin-top: 30px !important;
+  margin-bottom: 22px !important;
+}
+.m-intro__desc {
+  font-size: 14px !important;
+  color: var(--ink-3) !important;
+  max-width: 500px !important;
+  line-height: 2 !important;
+}
+.m-intro__actions { margin-top: 12px !important; }
+
+/* 按钮：实心块 → 细线，去掉 App 感 */
+.btn {
+  border-radius: 0 !important;
+  font-size: 12px !important;
+  letter-spacing: .06em !important;
+  padding: 12px 22px !important;
+}
+.btn--brand {
+  background: transparent !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+.btn--brand:hover {
+  background: rgba(255, 255, 255, .05) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+.btn:hover { border-color: var(--ink) !important; color: var(--ink) !important; }
+
+/* 状态条：去掉绿点Online感，改成片尾字幕 */
+.m-status {
+  font-size: 11px !important;
+  letter-spacing: .08em;
+  margin-top: 44px !important;
+  color: var(--ink-3) !important;
+}
+.m-status::before {
+  width: 5px !important; height: 5px !important;
+  border-radius: 0 !important;
+  background: var(--brand) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 3. 区块标题：编辑感 ---------- */
+.m-sec-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  align-items: flex-end !important;
+}
+.m-sec-eyebrow::before { display: none; }
+.m-sec-title { font-weight: 600 !important; letter-spacing: -.01em; }
+.m-sec-note { font-size: 11px !important; letter-spacing: .06em; }
+
+/* ---------- 4. 案例卡：去边框去chip，图片主导 ---------- */
+.m-case {
+  border: none !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 44px 0 !important;
+  box-shadow: none !important;
+  grid-template-columns: 1.25fr .75fr !important;
+}
+.m-case::before, .m-case::after { display: none !important; }
+.m-case + .m-case { margin-top: 0 !important; }
+.m-case:hover { transform: none !important; border-color: var(--line-strong) !important; }
+
+.m-case__media { min-height: 400px !important; gap: 8px !important; }
+.m-case__shot {
+  border-radius: 2px !important;
+  border-color: rgba(255, 255, 255, .06) !important;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(124, 92, 255, .10), transparent 62%),
+    linear-gradient(160deg, #16161b, #09090b) !important;
+  color: var(--ink-3) !important;
+}
+.m-case__badge { display: none !important; }
+
+/* LOT 编号：去掉标签框，变成低调的图注 */
+.m-case__media::after {
+  top: -26px !important; right: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--ink-3) !important;
+  padding: 0 !important;
+  font-size: 10px !important;
+  letter-spacing: .2em !important;
+}
+
+.m-case__top { margin-bottom: 10px !important; }
+.m-case__title {
+  font-size: clamp(26px, 3.2vw, 42px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.m-case__year { opacity: .55; }
+.m-case__sub { font-size: 12px !important; margin-bottom: 22px !important; }
+
+/* chip → 纯文字点分隔 */
+.m-case__craft { gap: 0 !important; margin-bottom: 22px !important; }
+.m-case__chip {
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: var(--ink-3) !important;
+  font-size: 11px !important;
+  letter-spacing: .04em;
+}
+.m-case__chip + .m-case__chip::before {
+  content: '·'; margin: 0 10px; color: var(--ink-3);
+}
+.m-case__note {
+  border-top: none !important;
+  padding-top: 0 !important;
+  max-width: 420px;
+  font-size: 12px !important;
+  line-height: 2 !important;
+}
+
+/* ---------- 5. 筛选标签：下划线激活态 ---------- */
+.m-filter__chip {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ink-3) !important;
+  padding: 8px 0 !important;
+  margin-right: 26px;
+  border-bottom: 1px solid transparent;
+}
+.m-filter__chip:hover { color: var(--ink) !important; border-color: transparent !important; }
+.m-filter__chip.is-active {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border-bottom-color: var(--brand) !important;
+}
+
+/* ---------- 6. 工艺 / 品类：去卡片化 ---------- */
+.m-craft__item {
+  border: none !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 22px 0 !important;
+}
+.m-craft__item:hover { background: transparent !important; border-color: var(--line-strong) !important; }
+.m-craft__k { letter-spacing: .2em !important; font-size: 10px !important; }
+.m-craft__v { font-size: 12px !important; color: var(--ink-2) !important; }
+
+.m-catwall__item {
+  border-radius: 2px !important;
+  border-color: rgba(255, 255, 255, .07) !important;
+  background: linear-gradient(160deg, #141418, #09090b) !important;
+}
+.m-catwall__item::after { display: none !important; }
+.m-catwall__t { font-weight: 500 !important; }
+.m-catwall__d { font-size: 11px !important; }
+
+/* ---------- 7. CTA / footer：收窄、压低 ---------- */
+.m-cta { border-top: 1px solid var(--line) !important; }
+.m-cta__title { font-weight: 500 !important; letter-spacing: -.02em; }
+.m-cta__desc { color: var(--ink-3) !important; font-size: 13px !important; }
+.m-footer { font-size: 11px !important; letter-spacing: .04em; }
+
+/* ---------- 8. 触屏 / 小屏降级 ---------- */
+@media (max-width: 900px) {
+  .m-case { grid-template-columns: 1fr !important; padding: 32px 0 !important; }
+  .m-case__media { min-height: 260px !important; }
+}
+@media (max-width: 768px) {
+  .m-intro { min-height: auto; padding-top: 120px !important; padding-bottom: 60px !important; }
+  .m-intro__name { font-size: clamp(48px, 14vw, 76px) !important; }
+  .m-intro__role { margin-top: 22px !important; }
+  .m-status { margin-top: 32px !important; }
+  .m-case { padding: 28px 0 !important; }
+  .m-case__media { min-height: 200px !important; }
+  .m-case__title { font-size: 22px !important; }
+  .m-case__chip + .m-case__chip::before { margin: 0 7px; }
+  .m-filter { margin-bottom: 8px !important; }
+  .m-sec-head { align-items: flex-start !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient::before { animation: none !important; }
+}

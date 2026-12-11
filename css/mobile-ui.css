@@ -1,0 +1,99 @@
+/* ============================================
+   mobile-ui.css — 手机端交互层（米哈游系 App / 官网取向）
+   独立文件：删除本文件并从 HTML 移除引用即可完整回退
+   交互：底部 Tab 导航 + 毛玻璃 + 案例图横向吸附 + 点击反馈
+   桌面端：本文件规则全部不生效（只在 max-width 内生效）
+   ============================================ */
+
+/* 底部 Tab 导航：默认隐藏，仅手机显示 */
+.m-tabbar { display: none; }
+
+@media (max-width: 768px) {
+  /* 顶部导航：手机只留品牌，链接交给底部 Tab */
+  .g-nav__links { display: none !important; }
+  .g-nav__container { justify-content: flex-start; }
+
+  /* ---- 底部 Tab 导航 ---- */
+  .m-tabbar {
+    display: block;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 900;
+    background: rgba(10, 17, 36, .72);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-top: 1px solid rgba(232, 200, 135, .18);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .m-tabbar__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 58px;
+  }
+  .m-tabbar__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #8b93a8;
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .2s, transform .12s;
+  }
+  .m-tabbar__item svg {
+    width: 21px; height: 21px;
+    fill: none; stroke: currentColor;
+    stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform .2s, stroke .2s;
+  }
+  /* 激活态：金色 + 顶部指示条 */
+  .m-tabbar__item.is-active { color: var(--acg-gold) !important; }
+  .m-tabbar__item.is-active svg { transform: translateY(-1px); }
+  .m-tabbar__item.is-active::before {
+    content: '';
+    position: absolute; top: 0;
+    width: 18px; height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: linear-gradient(90deg, transparent, var(--acg-gold), transparent);
+  }
+  /* 点击缩放反馈 */
+  .m-tabbar__item:active { transform: scale(.9); }
+
+  /* 底部内容留白，避免被 Tab 遮挡 */
+  .m-footer {
+    padding-bottom: 84px !important;
+  }
+
+  /* ---- 案例图：横向吸附滑动（米哈游图鉴式翻看） ---- */
+  .m-case__media {
+    display: flex !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+  .m-case__media::-webkit-scrollbar { display: none; }
+  .m-case__shot {
+    flex: 0 0 86%;
+    scroll-snap-align: center;
+  }
+
+  /* ---- 点击缩放反馈（按钮/标签） ---- */
+  .btn:active,
+  .m-filter__chip:active,
+  .m-catwall__item:active { transform: scale(.97); }
+
+  /* ---- 返回顶部按钮：底 Tab 之上 ---- */
+  .g-back-to-top { bottom: 74px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-tabbar__item, .m-tabbar__item svg { transition: none !important; }
+}
