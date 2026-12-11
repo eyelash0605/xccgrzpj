@@ -68,22 +68,24 @@
     padding-bottom: 84px !important;
   }
 
-  /* ---- 案例图：横向吸附滑动（米哈游图鉴式翻看） ---- */
+  /* ---- 案例图：两图并排（设计稿 / 成品实拍 同时可见，不再藏到屏外） ---- */
   .m-case__media {
-    display: flex !important;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 8px;
-    padding-bottom: 2px;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    gap: 6px;
+    min-height: 0 !important;
+    height: 168px;
+    overflow: visible;
+    scroll-snap-type: none;
   }
-  .m-case__media::-webkit-scrollbar { display: none; }
   .m-case__shot {
-    flex: 0 0 86%;
-    scroll-snap-align: center;
+    min-height: 0 !important;
+    height: 100%;
+    border-radius: 0 !important;
   }
+  .m-case__shot span,
+  .m-case__badge { font-size: 9px !important; }
 
   /* ---- 点击缩放反馈（按钮/标签） ---- */
   .btn:active,
