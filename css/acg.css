@@ -32,15 +32,18 @@
     radial-gradient(ellipse at 50% 40%, transparent 18%, rgba(4, 8, 20, .82) 100%) !important;
 }
 
-/* ---------- 2. 首屏：衬线大字 + 星芒角饰 + 竖排 ---------- */
-.m-intro { position: relative; overflow: hidden; }
-.m-intro > * { position: relative; z-index: 1; }
-
-/* 旋转的精致四角星徽（细金线 + 中心星） */
-.m-intro::before {
-  content: '';
-  position: absolute; top: 5%; right: 2%;
-  width: clamp(180px, 28vw, 380px); aspect-ratio: 1;
+/* ---------- 2. 旋转星徽：移到顶部导航之后（全局固定装饰） ---------- */
+/* 尺寸保持 clamp(180px,28vw,380px) 不变；层级压在内容(1)之下、导航(101)之后 */
+.nav-star {
+  position: fixed;
+  top: 2px; right: clamp(16px, 5vw, 88px);
+  z-index: 0;
+  width: clamp(180px, 28vw, 380px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.nav-star__glyph {
+  position: absolute; inset: 0;
   background:
     radial-gradient(circle at 50% 50%, rgba(232, 200, 135, .30) 0 3%, transparent 3.5%),
     radial-gradient(circle at 50% 50%, transparent 30%, rgba(232, 200, 135, .14) 30.5% 31%, transparent 31.5%),
@@ -48,17 +51,13 @@
   -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%);
   mask-image: radial-gradient(circle, #000 0%, transparent 70%);
   animation: acg-spin 44s linear infinite;
-  pointer-events: none; z-index: 0;
 }
-/* 竖排版："星海拾遗 · 周边设计" */
-.m-intro::after {
-  content: '周邊設計 ・ 星海拾遺';
-  position: absolute; top: 11%; right: 4%;
+.nav-star__vert {
+  position: absolute; top: 11%; right: 2%;
   writing-mode: vertical-rl;
   font: 400 12px/1.8 var(--font-serif);
   letter-spacing: .5em;
   color: rgba(232, 200, 135, .28);
-  pointer-events: none; z-index: 0;
 }
 @keyframes acg-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 
@@ -179,18 +178,14 @@
 
 /* ---------- 7. 手机端降级 ---------- */
 @media (max-width: 768px) {
-  .m-intro::before { width: 150px; top: 3%; right: -10%; opacity: .5; }
-  .m-intro::after { font-size: 10px; right: 3%; top: 8%; }
+  .nav-star { display: none; }
   .m-intro__name {
     filter: drop-shadow(0 2px 10px rgba(232, 200, 135, .16)) !important;
     -webkit-text-stroke-width: .3px;
   }
   .ambient::after { background-size: 7px 7px !important; }
 }
-@media (max-width: 420px) {
-  .m-intro::before, .m-intro::after { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .m-intro::before { animation: none !important; }
+  .nav-star__glyph { animation: none !important; }
   .m-intro__name { filter: none !important; }
 }
