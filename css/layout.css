@@ -30,6 +30,11 @@
   z-index: var(--z-content);
 }
 
+/* ---- 内页内容层 - 顶部留出导航高度 ---- */
+.g-content--inner {
+  padding-top: 80px;
+}
+
 /* ---- 内容容器 - 限制最大宽度并居中 ---- */
 .g-container {
   width: 100%;

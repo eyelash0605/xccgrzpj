@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="个人简历 - 夏楚晨">
+  <meta name="description" content="夏楚晨的个人简历 - 平面设计 / 美工，5 年电商、品牌、印刷全流程实战经验。">
+  <meta name="keywords" content="夏楚晨,平面设计,美工,电商美工,品牌设计,印刷工艺,个人简历,作品集">
+  <meta name="theme-color" content="#191919">
+  <meta name="author" content="夏楚晨">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="个人简历 - 夏楚晨">
+  <meta property="og:description" content="平面设计 | 美工 · 5 年电商 / 品牌 / 印刷全流程实战">
   <title>个人简历 - 夏楚晨</title>
+
+  <!-- favicon：内联 SVG，无需额外文件 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23191919'/%3E%3Ctext x='50' y='68' font-size='56' font-family='sans-serif' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E夏%3C/text%3E%3C/svg%3E">
 
   <!-- CSS 文件引用 -->
   <link rel="stylesheet" href="css/variables.css">
@@ -43,7 +52,7 @@
 
       <!-- 首页/关于我 -->
       <section class="m-hero">
-        <div class="m-hero__content">
+        <div class="m-hero__content g-fade-in">
           <p class="m-hero__greeting">你好，我是</p>
           <h1 class="m-hero__name">夏楚晨</h1>
           <p class="m-hero__title">平面设计 | 美工</p>
@@ -55,8 +64,48 @@
         </div>
       </section>
 
+      <!-- 专业技能 -->
+      <section class="m-skills">
+        <div class="m-header g-fade-in">
+          <h2 class="m-title">专业技能</h2>
+          <p class="m-subtitle">工欲善其事，必先利其器</p>
+        </div>
+        <div class="m-skills__grid">
+          <!-- 设计软件 -->
+          <div class="m-skill-card g-fade-in g-fade-in--delay-1">
+            <div class="m-skill-card__icon">✎</div>
+            <h3 class="m-skill-card__title">设计软件</h3>
+            <p class="m-skill-card__desc">Photoshop / Illustrator / CorelDRAW</p>
+            <div class="m-skill-card__tags">
+              <span>PS 精修</span><span>AI 矢量</span><span>CDR 排版</span>
+            </div>
+          </div>
+          <!-- 设计能力 -->
+          <div class="m-skill-card g-fade-in g-fade-in--delay-2">
+            <div class="m-skill-card__icon">◈</div>
+            <h3 class="m-skill-card__title">设计能力</h3>
+            <p class="m-skill-card__desc">电商 / 品牌 / 印刷全流程</p>
+            <div class="m-skill-card__tags">
+              <span>详情页</span><span>VI 系统</span><span>包装工艺</span>
+            </div>
+          </div>
+          <!-- 影像剪辑 -->
+          <div class="m-skill-card g-fade-in g-fade-in--delay-3">
+            <div class="m-skill-card__icon">◉</div>
+            <h3 class="m-skill-card__title">影像剪辑</h3>
+            <p class="m-skill-card__desc">摄影 / 后期 / 短视频制作</p>
+            <div class="m-skill-card__tags">
+              <span>商业摄影</span><span>视频剪辑</span><span>文案编辑</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
+
+  <!-- 返回顶部 -->
+  <button class="g-back-to-top" id="back-to-top" type="button" aria-label="返回顶部">↑</button>
 
   <script src="js/app.js"></script>
 </body>

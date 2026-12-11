@@ -553,6 +553,57 @@
   gap: var(--space-md);
 }
 
+.m-contact__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.m-contact__copy {
+  align-self: flex-start;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-muted);
+  border: 1px solid var(--color-muted);
+  border-radius: 5px;
+  padding: 2px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.m-contact__copy:hover {
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.m-contact__copy.is-copied {
+  color: var(--color-bg);
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+/* 复制成功提示 */
+.m-toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background-color: rgba(25, 25, 25, 0.95);
+  border: 1px solid var(--color-muted);
+  border-radius: 5px;
+  color: var(--color-text);
+  padding: 12px 24px;
+  font-size: 14px;
+  z-index: 10001;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.m-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .m-contact__icon {
   width: 48px;
   height: 48px;
@@ -654,6 +705,118 @@
 .g-fade-in--delay-4 { transition-delay: 0.4s; }
 
 /* ============================================
+   专业技能模块 m-skills
+   ============================================ */
+.m-skills {
+  padding: var(--space-xl) 0 var(--space-xl);
+}
+
+.m-skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.m-skill-card {
+  background-color: rgba(76, 76, 76, 0.1);
+  border: 1px solid var(--color-muted);
+  border-radius: 5px;
+  padding: var(--space-lg);
+  transition: border-color var(--transition-normal),
+              transform var(--transition-normal),
+              background-color var(--transition-normal);
+}
+
+.m-skill-card:hover {
+  border-color: var(--color-text);
+  background-color: rgba(76, 76, 76, 0.2);
+  transform: translateY(-6px);
+}
+
+.m-skill-card__icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-muted);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+  transition: border-color var(--transition-normal);
+}
+
+.m-skill-card:hover .m-skill-card__icon {
+  border-color: var(--color-text);
+}
+
+.m-skill-card__title {
+  font-size: 20px;
+  font-weight: var(--font-bold);
+  margin-bottom: var(--space-sm);
+}
+
+.m-skill-card__desc {
+  font-size: 14px;
+  font-weight: var(--font-light);
+  color: var(--color-muted);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.m-skill-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.m-skill-card__tags span {
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-muted);
+  border-radius: 5px;
+  color: var(--color-text);
+  opacity: var(--opacity-medium);
+}
+
+/* ============================================
+   返回顶部按钮
+   ============================================ */
+.g-back-to-top {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-muted);
+  border-radius: 5px;
+  background-color: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(10px);
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1;
+  z-index: var(--z-ui);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition-normal),
+              visibility var(--transition-normal),
+              transform var(--transition-normal),
+              border-color var(--transition-fast);
+}
+
+.g-back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.g-back-to-top:hover {
+  border-color: var(--color-text);
+}
+
+/* ============================================
    响应式适配
    ============================================ */
 @media (max-width: 768px) {
@@ -674,6 +837,11 @@
   }
 
   .m-works__categories {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .m-skills__grid {
     grid-template-columns: 1fr;
     gap: var(--space-md);
   }

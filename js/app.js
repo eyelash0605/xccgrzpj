@@ -345,6 +345,7 @@
                 loadedImages++;
               } else {
                 const img = document.createElement('img');
+                img.loading = 'lazy';
                 img.src = data.folder + item;
                 img.alt = item;
                 img.style.width = '100%';
@@ -553,6 +554,109 @@
   }
 
   /* ============================================
+     一键复制联系方式
+     ============================================ */
+  function initCopyButtons() {
+    const copyButtons = document.querySelectorAll('.m-contact__copy');
+    const toast = document.getElementById('copy-toast');
+    if (!copyButtons.length) return;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.remove('is-visible');
+      }, 1800);
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    copyButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const valueEl = btn.parentElement.querySelector('.m-contact__value');
+        if (!valueEl) return;
+        const text = valueEl.getAttribute('data-copy') || valueEl.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function() {
+            showToast('已复制到剪贴板');
+          }).catch(function() {
+            fallbackCopy(text);
+            showToast('已复制到剪贴板');
+          });
+        } else {
+          fallbackCopy(text);
+          showToast('已复制到剪贴板');
+        }
+        btn.classList.add('is-copied');
+        btn.textContent = '已复制';
+        setTimeout(function() {
+          btn.classList.remove('is-copied');
+          btn.textContent = '复制';
+        }, 1800);
+      });
+    });
+  }
+
+  /* ============================================
+     元素入场动画 - IntersectionObserver
+     ============================================ */
+  function initFadeIn() {
+    const targets = document.querySelectorAll('.g-fade-in');
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(function(el) { el.classList.add('g-fade-in--visible'); });
+      return;
+    }
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('g-fade-in--visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    targets.forEach(function(el) { observer.observe(el); });
+  }
+
+  /* ============================================
+     返回顶部按钮
+     ============================================ */
+  function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+
+    function update() {
+      if (window.scrollY > 400) {
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+
+    btn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ============================================
      DOM 准备就绪
      ============================================ */
   function onDOMReady() {
@@ -570,6 +674,15 @@
 
     /* 初始化图片预览 */
     initImagePreview();
+
+    /* 初始化一键复制 */
+    initCopyButtons();
+
+    /* 初始化入场动画 */
+    initFadeIn();
+
+    /* 初始化返回顶部 */
+    initBackToTop();
 
     console.log('个人简历网页初始化完成');
   }
