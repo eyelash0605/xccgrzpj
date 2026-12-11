@@ -1,39 +1,49 @@
 /* ============================================
-   acg.css — 二游风视觉层（原神 / 星穹铁道取向）
+   acg.css — 平面二次元风（鹰角 / 明日方舟取向）
    独立文件：删除本文件并从 HTML 移除引用即可完整回退
-   语言：深蓝夜空 + 暖金 + 衬线标题 + 星芒角饰 + 精致留白
-   原则：作品画面不上色；二游感只做在框架、符号、排版、光影
+   语言：近黑 + 纯白 + 单一信号橙；无衬线粗体大字 + 等宽小字；
+        细线 / 方框角标 / 大编号 / 斜线，机能在排版上做
+   原则：作品画面不上色；风格只做在框架、排版、符号
    ============================================ */
 
 :root {
-  --acg-gold:      #e8c887;   /* 暖金主色 */
-  --acg-gold-soft: #f3dcae;   /* 浅金（文字高光） */
-  --acg-gold-deep: #a8843f;   /* 暗金（线条/次要） */
-  --acg-night:     #0a1124;   /* 深蓝夜空 */
-  --acg-night-2:   #131d3a;   /* 次深蓝 */
-  --acg-blue:      #6f8fd6;   /* 星蓝点缀 */
-  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --hk-accent:      #ff5a2e;               /* 单一信号橙（克制使用） */
+  --hk-accent-soft: rgba(255, 90, 46, .12);
+  --hk-line:        rgba(255, 255, 255, .13);
+  --font-display: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  /* 覆盖旧变量，把残留衬线全部翻成无衬线 */
+  --font-serif: var(--font-display);
 }
 
-/* ---------- 1. 背景：深蓝夜空 + 星尘 + 暖金斜光 ---------- */
+/* ---------- 1. 背景：近黑 + 细网格 + 极淡信号光 ---------- */
 .ambient::after {
-  background-image: radial-gradient(rgba(232, 200, 135, .10) .8px, transparent 1px) !important;
-  background-size: 9px 9px !important;
-  opacity: .5 !important;
-  -webkit-mask-image: radial-gradient(ellipse at 62% 26%, #000 0%, transparent 74%) !important;
-  mask-image: radial-gradient(ellipse at 62% 26%, #000 0%, transparent 74%) !important;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px) !important;
+  background-size: 72px 72px !important;
+  opacity: 1 !important;
+  -webkit-mask-image: radial-gradient(ellipse at 58% 30%, #000 0%, transparent 76%) !important;
+  mask-image: radial-gradient(ellipse at 58% 30%, #000 0%, transparent 76%) !important;
 }
 .ambient::before {
   background:
-    linear-gradient(112deg, transparent 42%, rgba(232, 200, 135, .035) 48%, rgba(111, 143, 214, .05) 51%, rgba(232, 200, 135, .03) 54%, transparent 61%),
-    radial-gradient(66vmax 50vmax at 80% 8%,  rgba(111, 143, 214, .20), transparent 62%),
-    radial-gradient(52vmax 50vmax at 104% 56%, rgba(168, 132, 63, .12), transparent 62%),
-    radial-gradient(44vmax 44vmax at -12% 86%, rgba(232, 200, 135, .07), transparent 66%),
-    radial-gradient(ellipse at 50% 40%, transparent 18%, rgba(4, 8, 20, .82) 100%) !important;
+    radial-gradient(62vmax 50vmax at 90% 2%, rgba(255, 90, 46, .10), transparent 60%),
+    radial-gradient(46vmax 44vmax at -12% 92%, rgba(120, 150, 255, .07), transparent 66%),
+    radial-gradient(ellipse at 50% 38%, transparent 22%, rgba(3, 3, 5, .86) 100%) !important;
 }
 
-/* ---------- 2. 旋转星徽：移到顶部导航之后（全局固定装饰） ---------- */
-/* 尺寸保持 clamp(180px,28vw,380px) 不变；层级压在内容(1)之下、导航(101)之后 */
+/* 伪 3D 星尘画布：固定铺满，压在内容(z=1)之下，不拦截交互 */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+/* ---------- 2. 旋转星徽：细白线 HUD，隐在导航之后 ---------- */
 .nav-star {
   position: fixed;
   top: 2px; right: clamp(16px, 5vw, 88px);
@@ -45,9 +55,9 @@
 .nav-star__glyph {
   position: absolute; inset: 0;
   background:
-    radial-gradient(circle at 50% 50%, rgba(232, 200, 135, .30) 0 3%, transparent 3.5%),
-    radial-gradient(circle at 50% 50%, transparent 30%, rgba(232, 200, 135, .14) 30.5% 31%, transparent 31.5%),
-    conic-gradient(from 45deg, transparent 0 20%, rgba(232, 200, 135, .12) 25%, transparent 30% 70%, rgba(232, 200, 135, .12) 75%, transparent 80%);
+    radial-gradient(circle at 50% 50%, var(--hk-accent) 0 2.2%, transparent 2.8%),
+    radial-gradient(circle at 50% 50%, transparent 30%, rgba(255, 255, 255, .16) 30.6% 31%, transparent 31.6%),
+    conic-gradient(from 45deg, transparent 0 20%, rgba(255, 255, 255, .13) 25%, transparent 30% 70%, rgba(255, 255, 255, .13) 75%, transparent 80%);
   -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%);
   mask-image: radial-gradient(circle, #000 0%, transparent 70%);
   animation: acg-spin 44s linear infinite;
@@ -55,135 +65,176 @@
 .nav-star__vert {
   position: absolute; top: 11%; right: 2%;
   writing-mode: vertical-rl;
-  font: 400 12px/1.8 var(--font-serif);
-  letter-spacing: .5em;
-  color: rgba(232, 200, 135, .28);
+  font: 500 11px/1.8 var(--font-mono);
+  letter-spacing: .42em;
+  color: rgba(255, 255, 255, .28);
 }
 @keyframes acg-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 
-/* 名字：衬线 + 金色渐变 + 细描边，二游标题字 */
+/* ---------- 3. 首屏：无衬线超粗白字 + 等宽引导 ---------- */
 .m-intro__name {
-  font-family: var(--font-serif) !important;
-  font-weight: 700 !important;
-  letter-spacing: .02em !important;
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.03em !important;
   background-image: none !important;
-  background-image: linear-gradient(178deg, #fff7e2 0%, var(--acg-gold-soft) 38%, var(--acg-gold) 72%, var(--acg-gold-deep) 100%) !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #f4f4f6 60%, #cfcfd6 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  -webkit-text-stroke: .5px rgba(232, 200, 135, .35);
-  filter: drop-shadow(0 2px 18px rgba(232, 200, 135, .18));
-  animation: atm-rise .62s cubic-bezier(.22, .68, .18, 1) both !important;
+  -webkit-text-stroke: 0 !important;
+  filter: drop-shadow(0 2px 26px rgba(180, 195, 255, .10)) !important;
+  animation: atm-rise .55s cubic-bezier(.22, .68, .18, 1) both !important;
 }
-
-/* eyebrow：星芒 + 金 */
 .m-intro__eyebrow {
-  color: var(--acg-gold) !important;
-  font-family: var(--font-serif) !important;
+  font-family: var(--font-mono) !important;
+  color: var(--ink-3) !important;
+  letter-spacing: .30em !important;
+  text-transform: uppercase;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
 }
 .m-intro__eyebrow::before {
-  content: '✦'; color: var(--acg-gold);
-  font-size: 12px; margin-right: 10px; vertical-align: 1px;
+  content: '///' !important;
+  color: var(--hk-accent) !important;
+  font-size: 11px; letter-spacing: .1em;
+  margin: 0 !important; vertical-align: 0 !important;
 }
-.m-intro__role { color: var(--ink) !important; }
-.m-intro__desc { color: var(--ink-2) !important; }
+.m-intro__role {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  color: var(--ink) !important;
+  letter-spacing: .02em !important;
+}
+.m-intro__desc { font-family: var(--font-display) !important; color: var(--ink-2) !important; }
 
-/* ---------- 3. 区块标题：金色星芒 + 衬线 ---------- */
+/* ---------- 4. 区块标题：等宽引导 + 大编号 + 粗黑标题 ---------- */
+main.wrap { counter-reset: sec; }
+.section { counter-increment: sec; }
 .m-sec-eyebrow {
-  color: var(--acg-gold-deep) !important;
-  font-family: var(--font-serif) !important;
+  font-family: var(--font-mono) !important;
+  color: var(--ink-3) !important;
+  letter-spacing: .26em !important;
+  text-transform: uppercase;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
 }
 .m-sec-eyebrow::before {
-  content: '✦' !important; display: inline !important;
+  content: '///' !important; display: inline !important;
   width: auto !important; height: auto !important;
-  background: none !important; color: var(--acg-gold) !important;
-  font-size: 11px; transform: translateY(-50%) !important;
+  background: none !important; color: var(--hk-accent) !important;
+  font-size: 10px; transform: none !important;
 }
-.m-sec-title { font-family: var(--font-serif) !important; letter-spacing: .04em !important; }
+.m-sec-eyebrow::after {
+  content: ' / ' counter(sec, decimal-leading-zero);
+  color: var(--hk-accent) !important;
+  letter-spacing: .1em;
+}
+.m-sec-title {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.01em !important;
+}
 
-/* ---------- 4. 案例卡：金线 + No. 角标 + 星角 ---------- */
-.m-case { border-top-color: rgba(232, 200, 135, .28) !important; }
+/* ---------- 5. 案例卡：细线 + 方框角标 + 机能在编号 ---------- */
+.m-case { border-top: 1px solid var(--hk-line) !important; }
 .m-case::before {
-  background: linear-gradient(90deg, transparent, var(--acg-gold-deep), var(--acg-gold), var(--acg-gold-deep), transparent) !important;
-  opacity: .65 !important;
+  background: var(--hk-accent) !important;
+  opacity: 0 !important;
+  transition: opacity .3s !important;
 }
-.m-case:hover { box-shadow: 0 18px 50px -22px rgba(232, 200, 135, .22) !important; }
-/* 右上角金线角饰 */
+.m-case:hover::before { opacity: 1 !important; }
+.m-case:hover { box-shadow: none !important; }
+/* 右上角方框角标（直角） */
 .m-case__media::before {
   content: ''; position: absolute; top: 10px; right: 10px; z-index: 3;
-  width: 26px; height: 26px;
-  border-top: 1px solid rgba(232, 200, 135, .45);
-  border-right: 1px solid rgba(232, 200, 135, .45);
+  width: 24px; height: 24px;
+  border-top: 1px solid rgba(255, 255, 255, .4);
+  border-right: 1px solid rgba(255, 255, 255, .4);
   pointer-events: none;
 }
 .m-case__media::after {
-  content: 'No.' counter(lot, decimal-leading-zero) '  ✦' !important;
-  top: 14px !important; right: 44px !important;
-  color: var(--acg-gold) !important;
-  font-family: var(--font-serif) !important;
-  letter-spacing: .12em !important;
-  border: none !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  padding: 0 !important;
+  content: 'NO.' counter(lot, decimal-leading-zero) !important;
+  top: 14px !important; right: 42px !important;
+  color: var(--ink-3) !important;
+  font-family: var(--font-mono) !important;
+  letter-spacing: .16em !important;
+  border: none !important; border-radius: 0 !important;
+  background: transparent !important; padding: 0 !important;
 }
-.m-case__title { font-family: var(--font-serif) !important; letter-spacing: .02em !important; }
+.m-case__title {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.01em !important;
+}
 
 .m-case__craft { gap: 8px !important; }
 .m-case__chip {
-  border: 1px solid rgba(232, 200, 135, .28) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
   border-radius: 0 !important;
   padding: 4px 9px !important;
-  background: rgba(232, 200, 135, .04) !important;
-  color: var(--acg-gold-soft) !important;
+  background: transparent !important;
+  color: var(--ink-2) !important;
+  font-family: var(--font-mono) !important;
   font-size: 10px !important;
-  letter-spacing: .05em !important;
+  letter-spacing: .06em !important;
+  transition: border-color .2s, color .2s;
 }
+.m-case__chip:hover { border-color: var(--hk-accent) !important; color: #fff !important; }
 .m-case__chip + .m-case__chip::before { content: none !important; }
 
-/* ---------- 5. 按钮：金线描边 + hover 金光 ---------- */
-.btn { border-radius: 0 !important; font-family: var(--font-serif) !important; letter-spacing: .1em !important; }
-.btn--brand {
-  border-color: rgba(232, 200, 135, .55) !important;
-  color: var(--acg-gold-soft) !important;
+/* ---------- 6. 按钮：细白框 + hover 反白（鹰角常见） ---------- */
+.btn {
+  border-radius: 0 !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  border: 1px solid rgba(255, 255, 255, .35) !important;
+  color: var(--ink) !important;
   background: transparent !important;
+  transition: background .2s, color .2s, border-color .2s !important;
 }
-.btn--brand:hover {
-  background: rgba(232, 200, 135, .10) !important;
-  border-color: var(--acg-gold) !important;
-  color: #fff7e2 !important;
-  box-shadow: 0 0 24px -6px rgba(232, 200, 135, .35) !important;
+.btn--brand { border-color: rgba(255, 255, 255, .45) !important; }
+.btn:hover, .btn--brand:hover {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: #0a0a0c !important;
 }
 
-/* ---------- 6. 筛选 / 品类 / 状态 / CTA：金色点缀 ---------- */
-.m-filter__chip.is-active { color: var(--acg-gold-soft) !important; border-bottom-color: var(--acg-gold) !important; }
-.m-catwall__n { color: var(--acg-gold-deep) !important; font-family: var(--font-serif) !important; }
-.m-catwall__item:nth-child(even) .m-catwall__n { color: var(--acg-blue) !important; }
-.m-catwall__t { font-family: var(--font-serif) !important; }
-.m-cta { border-top-color: rgba(232, 200, 135, .28) !important; }
-.m-cta__title { font-family: var(--font-serif) !important; letter-spacing: .04em !important; }
+/* ---------- 7. 筛选 / 品类 / 状态 / CTA ---------- */
+.m-filter__chip.is-active {
+  color: #fff !important;
+  border-bottom-color: var(--hk-accent) !important;
+}
+.m-catwall__n {
+  font-family: var(--font-mono) !important;
+  color: var(--hk-accent) !important;
+}
+.m-catwall__t { font-family: var(--font-display) !important; font-weight: 600 !important; }
+.m-cta { border-top: 1px solid var(--hk-line) !important; }
+.m-cta__title { font-family: var(--font-display) !important; font-weight: 800 !important; letter-spacing: -.01em !important; }
 
 .m-status {
-  font-family: var(--font-serif) !important;
-  color: var(--ink-2) !important;
+  font-family: var(--font-mono) !important;
+  color: var(--ink-3) !important;
+  letter-spacing: .08em !important;
 }
 .m-status::before {
-  content: '✦' !important;
-  width: auto !important; height: auto !important;
-  border-radius: 0 !important; background: none !important;
-  color: var(--acg-gold) !important;
-  font-size: 11px; box-shadow: none !important;
+  content: '' !important;
+  width: 6px !important; height: 6px !important;
+  border-radius: 0 !important;
+  background: var(--hk-accent) !important;
+  box-shadow: none !important;
 }
 
-/* ---------- 7. 手机端降级 ---------- */
+/* ---------- 8. 手机端降级 ---------- */
 @media (max-width: 768px) {
   .nav-star { display: none; }
-  .m-intro__name {
-    filter: drop-shadow(0 2px 10px rgba(232, 200, 135, .16)) !important;
-    -webkit-text-stroke-width: .3px;
-  }
-  .ambient::after { background-size: 7px 7px !important; }
+  .m-intro__name { filter: none !important; }
+  .ambient::after { background-size: 56px 56px !important; }
+  .starfield { opacity: .85; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-star__glyph { animation: none !important; }

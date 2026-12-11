@@ -22,7 +22,7 @@
     background: rgba(10, 17, 36, .72);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     backdrop-filter: blur(18px) saturate(140%);
-    border-top: 1px solid rgba(232, 200, 135, .18);
+    border-top: 1px solid rgba(255, 255, 255, .12);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .m-tabbar__list {
@@ -51,14 +51,14 @@
     transition: transform .2s, stroke .2s;
   }
   /* 激活态：金色 + 顶部指示条 */
-  .m-tabbar__item.is-active { color: var(--acg-gold) !important; }
+  .m-tabbar__item.is-active { color: #fff !important; }
   .m-tabbar__item.is-active svg { transform: translateY(-1px); }
   .m-tabbar__item.is-active::before {
     content: '';
     position: absolute; top: 0;
     width: 18px; height: 2px;
     border-radius: 0 0 2px 2px;
-    background: linear-gradient(90deg, transparent, var(--acg-gold), transparent);
+    background: var(--hk-accent);
   }
   /* 点击缩放反馈 */
   .m-tabbar__item:active { transform: scale(.9); }
