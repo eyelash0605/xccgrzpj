@@ -357,3 +357,44 @@ main.wrap { counter-reset: sec; }
   .nav-star__glyph { animation: none !important; }
   .m-intro__name { filter: none !important; }
 }
+
+/* ---------- 9. 真实作品图：卡片内等比铺满 ---------- */
+.m-case__shot { overflow: hidden; }
+.m-case__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s cubic-bezier(.22, .68, .18, 1);
+}
+.m-case:hover .m-case__shot img { transform: scale(1.03); }
+/* 实物小图不宜拉到 400 高，压到 300 更清楚 */
+.m-case__media { min-height: 300px !important; }
+
+/* ---------- 10. 顶部导航：下滑隐藏 / 上滑出现 ---------- */
+.g-nav {
+  transition: transform .36s cubic-bezier(.4, 0, .2, 1),
+              background-color .4s ease,
+              backdrop-filter .4s ease !important;
+  will-change: transform;
+}
+.g-nav.is-nav-hidden { transform: translateY(-104%); }
+@media (prefers-reduced-motion: reduce) {
+  .g-nav { transition: none !important; }
+}
+
+/* 排版稿类（横向长图）：整张显示，别裁掉刀模和标注 */
+.m-case__shot--fit img { object-fit: contain !important; background: #0e0e10; }
+
+/* ---------- 11. 经历/能力卡片：年份用小号等宽灰字，别用品牌色 ---------- */
+.m-craft__k {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .18em !important;
+  color: var(--hk-ink-3) !important;
+}
+.m-craft__v { line-height: 1.95 !important; }
+/* 章节间距收一档，长页面不至于太空 */
+@media (min-width: 769px) {
+  .section { padding: clamp(48px, 6.4vw, 92px) 0 !important; }
+}

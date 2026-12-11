@@ -89,7 +89,7 @@
           cases.forEach(function (card) {
             var title = card.querySelector('.m-case__title');
             var sub = card.querySelector('.m-case__sub');
-            var text = (title ? title.textContent : '') + (sub ? sub.textContent : '');
+            var text = (title ? title.textContent : '') + (sub ? sub.textContent : '') + (card.getAttribute('data-tags') || '');
             card.hidden = key !== '全部' && text.indexOf(key) === -1;
           });
         });
@@ -109,4 +109,40 @@
   } else {
     start();
   }
+})();
+
+/* ============================================
+   顶部导航：向下滚动隐藏，向上滚动立即出现（腾讯式）
+   只在桌面端启用，手机端已有底部 Tab
+   ============================================ */
+(function () {
+  var nav = document.querySelector('.g-nav');
+  if (!nav) return;
+
+  var lastY = window.pageYOffset || document.documentElement.scrollTop;
+  var ticking = false;
+  var HIDE_AFTER = 120;   // 超过这个距离才允许隐藏，避免顶部抖动
+  var DELTA = 6;          // 滚动量阈值，过滤细碎抖动
+
+  function update() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (y <= HIDE_AFTER) {
+      nav.classList.remove('is-nav-hidden');
+    } else if (y > lastY + DELTA) {
+      nav.classList.add('is-nav-hidden');
+    } else if (y < lastY - DELTA) {
+      nav.classList.remove('is-nav-hidden');
+    }
+    lastY = y;
+    ticking = false;
+  }
+
+  // 直接计算 + 60ms 节流：不依赖 rAF，滚动即生效
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    update();
+    setTimeout(function () { ticking = false; }, 60);
+  }, { passive: true });
 })();
