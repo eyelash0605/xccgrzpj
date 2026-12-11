@@ -1,0 +1,216 @@
+/* ============================================
+   氛围层 — 潮玩藏品展 / 神秘沉浸感
+   独立文件：删除本文件并从 HTML 移除引用即可完整回退
+   不覆盖作品内容配色，只作用于框架与空间
+   ============================================ */
+
+:root {
+  --atm-violet: #7c5cff;
+  --atm-cyan: #4de8ff;
+  --atm-glow-blue: rgba(59, 91, 255, .30);
+  --atm-glow-violet: rgba(124, 92, 255, .24);
+  --atm-glow-cyan: rgba(77, 232, 255, .15);
+}
+
+html { background: var(--bg-0); }
+
+/* ---------- 固定氛围画布 ---------- */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 蓝紫双柔光 + 暗角，缓慢漂移（只动 transform） */
+.ambient::before {
+  content: '';
+  position: absolute;
+  inset: -30vmax;
+  background:
+    radial-gradient(34vmax 34vmax at 20% 16%, var(--atm-glow-blue), transparent 68%),
+    radial-gradient(30vmax 30vmax at 84% 10%, var(--atm-glow-violet), transparent 70%),
+    radial-gradient(26vmax 26vmax at 70% 82%, var(--atm-glow-cyan), transparent 72%),
+    radial-gradient(ellipse at 50% 38%, transparent 42%, rgba(0, 0, 0, .54) 100%);
+  filter: blur(4px);
+  animation: atm-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* 极细网格：展柜玻璃 / 图纸质感，中心可见边缘隐没 */
+.ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .032) 1px, transparent 1px);
+  background-size: 68px 68px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 28%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 50% 28%, #000 0%, transparent 76%);
+}
+
+@keyframes atm-drift {
+  0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(2.5%, 2%, 0) scale(1.1); }
+}
+
+/* 内容压在氛围之上 */
+main.wrap, .m-footer { position: relative; z-index: 1; }
+
+/* ---------- 符号微光 ---------- */
+.g-nav__mark { box-shadow: 0 0 20px rgba(59, 91, 255, .40); }
+.m-sec-eyebrow { position: relative; padding-left: 14px; letter-spacing: .22em; }
+.m-sec-eyebrow::before {
+  content: ''; position: absolute; left: 0; top: 50%;
+  width: 6px; height: 1px; background: var(--brand); transform: translateY(-50%);
+}
+
+/* ---------- 首屏：分层揭开 + 标题扫光 ---------- */
+.m-intro > * { animation: atm-rise .62s cubic-bezier(.22, .68, .18, 1) both; }
+.m-intro > *:nth-child(1) { animation-delay: .03s; }
+.m-intro > *:nth-child(2) { animation-delay: .09s; }
+.m-intro > *:nth-child(3) { animation-delay: .15s; }
+.m-intro > *:nth-child(4) { animation-delay: .21s; }
+.m-intro > *:nth-child(5) { animation-delay: .27s; }
+.m-intro > *:nth-child(6) { animation-delay: .33s; }
+
+@keyframes atm-rise {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+.m-intro__name {
+  animation: atm-rise .62s cubic-bezier(.22, .68, .18, 1) both,
+             atm-sheen 5.5s ease-in-out .7s 1 both;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .m-intro__name {
+    background-image: linear-gradient(100deg,
+      var(--ink) 0%, var(--ink) 30%, #dfe4ff 44%, #ffffff 51%, var(--ink) 66%, var(--ink) 100%);
+    background-size: 220% 100%;
+    background-position: 130% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@keyframes atm-sheen {
+  from { background-position: 130% 0; }
+  to   { background-position: -30% 0; }
+}
+
+/* ---------- 案例卡：展柜射灯 + 藏品编号 ---------- */
+.section { counter-reset: lot; }
+
+.m-case {
+  position: relative;
+  counter-increment: lot;
+  overflow: hidden;
+  isolation: isolate;
+  --mx: 50%;
+  --my: 50%;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01) 46%),
+    var(--bg-1);
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+
+.m-case:hover {
+  border-color: var(--brand-line);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 50px -22px rgba(59, 91, 255, .38);
+}
+
+/* 顶部一道品牌高光 */
+.m-case::before {
+  content: '';
+  position: absolute; top: 0; left: 0; width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand-line), var(--atm-violet), transparent);
+  opacity: .6; z-index: 4;
+}
+
+/* 跟随鼠标的展柜射灯 */
+.m-case::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 2;
+  background: radial-gradient(380px circle at var(--mx) var(--my),
+              rgba(124, 92, 255, .17), transparent 62%);
+  opacity: 0; transition: opacity .35s; pointer-events: none;
+}
+.m-case:hover::after { opacity: 1; }
+
+.m-case > * { position: relative; z-index: 3; }
+.m-case__media { position: relative; }
+
+.m-case__media::after {
+  content: 'LOT ' counter(lot, decimal-leading-zero);
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  font: 600 10px/1 var(--font-latin);
+  letter-spacing: .16em; color: #aab4ff;
+  padding: 5px 8px; border: 1px solid var(--brand-line);
+  border-radius: 4px; background: rgba(11, 11, 13, .55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+
+/* ---------- 工艺 / 品类：轻反馈 ---------- */
+.m-craft__item, .m-catwall__item {
+  transition: border-color .3s, transform .3s, background .3s;
+}
+.m-craft__item:hover {
+  border-color: var(--brand-line);
+  background: linear-gradient(150deg, rgba(59, 91, 255, .09), var(--bg-1));
+}
+.m-catwall__item::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(135deg, rgba(124, 92, 255, .18), transparent 55%);
+  opacity: 0; transition: opacity .35s;
+}
+.m-catwall__item:hover::after { opacity: 1; }
+.m-catwall__item > * { position: relative; z-index: 1; }
+
+/* ---------- 滚动分层浮现（JS 到位才启用，防脚本失败白屏） ---------- */
+html.js-atm .m-case,
+html.js-atm .m-craft__item,
+html.js-atm .m-catwall__item,
+html.js-atm .m-cta {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity .75s cubic-bezier(.22, .68, .18, 1),
+              transform .75s cubic-bezier(.22, .68, .18, 1),
+              border-color .3s, box-shadow .3s;
+}
+html.js-atm .is-in { opacity: 1; transform: none; }
+
+/* 筛选隐藏（覆盖 .m-case 的 display:grid） */
+.m-case[hidden] { display: none !important; }
+
+/* ---------- 降级：触屏 ---------- */
+@media (hover: none) {
+  .m-case:hover { transform: none; box-shadow: none; }
+  .m-case::after { display: none; }
+  .m-craft__item:hover { background: var(--bg-1); }
+  .m-catwall__item:hover::after { opacity: 0; }
+}
+
+/* ---------- 降级：小屏减负 ---------- */
+@media (max-width: 768px) {
+  .ambient::before { inset: -20vmax; animation-duration: 40s; }
+  .ambient::after { background-size: 48px 48px; }
+  .m-case::before { opacity: .45; }
+}
+
+/* ---------- 降级：减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ambient::before, .m-intro > *, .m-intro__name { animation: none !important; }
+  html.js-atm .m-case, html.js-atm .m-craft__item,
+  html.js-atm .m-catwall__item, html.js-atm .m-cta {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .m-case:hover, .m-catwall__item:hover { transform: none !important; }
+}
