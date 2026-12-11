@@ -21,90 +21,174 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
 
   <!-- 导航栏 -->
   <nav class="g-nav g-nav--scrolled">
     <div class="g-nav__container">
-      <ul class="g-nav__list">
-        <li><a href="index.html" class="g-nav__item g-nav__item--active">关于我</a></li>
-        <li><a href="experience.html" class="g-nav__item">经历</a></li>
-        <li><a href="works.html" class="g-nav__item">作品</a></li>
-        <li><a href="contact.html" class="g-nav__item">联系</a></li>
-      </ul>
+      <a class="g-nav__brand" href="index.html">
+        <span class="g-nav__mark">夏</span>
+        <span class="g-nav__brandname">XIA CHUCHEN</span>
+      </a>
+      <div class="g-nav__links">
+        <a href="index.html" class="is-active">首页</a>
+        <a href="works.html">作品</a>
+        <a href="experience.html">经历</a>
+        <a href="contact.html">联系</a>
+      </div>
     </div>
   </nav>
 
-  <!-- 背景层 -->
-  <div class="g-bg-layer">
-    <div class="g-bg-image" id="about-bg"></div>
-    <!-- 四角装饰 -->
-    <div class="g-corner g-corner--top-left"></div>
-    <div class="g-corner g-corner--top-right"></div>
-    <div class="g-corner g-corner--bottom-left"></div>
-    <div class="g-corner g-corner--bottom-right"></div>
-  </div>
+  <main class="wrap">
 
-  <!-- 内容层 -->
-  <main class="g-content">
-    <div class="g-container">
+    <!-- 首屏 -->
+    <section class="m-intro">
+      <div class="m-intro__eyebrow">IP 周边设计师 · PORTFOLIO 2026</div>
+      <h1 class="m-intro__name">夏楚晨</h1>
+      <div class="m-intro__role">吧唧 / 立牌 / 挂件 · 从设计到打样量产</div>
+      <p class="m-intro__desc">专注 IP 周边成套设计，熟悉印刷与表面工艺，能把一套图从设计稿推进到打样、量产。以作品为主，流程清晰，交付稳定。</p>
+      <div class="m-intro__actions">
+        <a class="btn btn--brand" href="works.html">查看作品</a>
+        <a class="btn" href="contact.html">联系我</a>
+      </div>
+      <div class="m-status">求职中 · 可 2 周内到岗 · 广州 / 可远程</div>
+    </section>
 
-      <!-- 首页/关于我 -->
-      <section class="m-hero">
-        <div class="m-hero__content g-fade-in">
-          <p class="m-hero__greeting">你好，我是</p>
-          <h1 class="m-hero__name">夏楚晨</h1>
-          <p class="m-hero__title">平面设计 | 美工</p>
-          <p class="m-hero__desc">
-            会点设计，懂点工艺，特别能扛事<br>
-            5 年电商 / 品牌 / 印刷全流程实战<br>
-            熟练玩转 PS/AI/CDR，上手快，交付稳
-          </p>
+    <!-- 精选案例 -->
+    <section class="section">
+      <div class="m-sec-head">
+        <div>
+          <div class="m-sec-eyebrow">SELECTED CASES</div>
+          <h2 class="m-sec-title">精选套系案例</h2>
         </div>
-      </section>
+        <span class="m-sec-note">3 套 · 2019–2026</span>
+      </div>
 
-      <!-- 专业技能 -->
-      <section class="m-skills">
-        <div class="m-header g-fade-in">
-          <h2 class="m-title">专业技能</h2>
-          <p class="m-subtitle">工欲善其事，必先利其器</p>
+      <article class="m-case">
+        <div class="m-case__media">
+          <div class="m-case__shot"><span class="m-case__badge">稿</span>设计稿</div>
+          <div class="m-case__shot"><span class="m-case__badge">拍</span>成品实拍</div>
         </div>
-        <div class="m-skills__grid">
-          <!-- 设计软件 -->
-          <div class="m-skill-card g-fade-in g-fade-in--delay-1">
-            <div class="m-skill-card__icon">✎</div>
-            <h3 class="m-skill-card__title">设计软件</h3>
-            <p class="m-skill-card__desc">Photoshop / Illustrator / CorelDRAW</p>
-            <div class="m-skill-card__tags">
-              <span>PS 精修</span><span>AI 矢量</span><span>CDR 排版</span>
-            </div>
+        <div class="m-case__body">
+          <div class="m-case__top">
+            <h3 class="m-case__title">示例 IP · 星轨系列</h3>
+            <span class="m-case__year">2026</span>
           </div>
-          <!-- 设计能力 -->
-          <div class="m-skill-card g-fade-in g-fade-in--delay-2">
-            <div class="m-skill-card__icon">◈</div>
-            <h3 class="m-skill-card__title">设计能力</h3>
-            <p class="m-skill-card__desc">电商 / 品牌 / 印刷全流程</p>
-            <div class="m-skill-card__tags">
-              <span>详情页</span><span>VI 系统</span><span>包装工艺</span>
-            </div>
+          <div class="m-case__sub">吧唧 / 立牌 / 挂件 · 6 品类成套</div>
+          <div class="m-case__craft">
+            <span class="m-case__chip">白墨起凸</span>
+            <span class="m-case__chip">镭射膜</span>
+            <span class="m-case__chip">异形模切</span>
           </div>
-          <!-- 影像剪辑 -->
-          <div class="m-skill-card g-fade-in g-fade-in--delay-3">
-            <div class="m-skill-card__icon">◉</div>
-            <h3 class="m-skill-card__title">影像剪辑</h3>
-            <p class="m-skill-card__desc">摄影 / 后期 / 短视频制作</p>
-            <div class="m-skill-card__tags">
-              <span>商业摄影</span><span>视频剪辑</span><span>文案编辑</span>
-            </div>
-          </div>
+          <p class="m-case__note">设计思路：统一「星轨」母题，吧唧用镭射还原夜空，立牌双面 UV，全套共用一套字形与色卡。</p>
         </div>
-      </section>
+      </article>
 
-    </div>
+      <article class="m-case">
+        <div class="m-case__media">
+          <div class="m-case__shot"><span class="m-case__badge">稿</span>设计稿</div>
+          <div class="m-case__shot"><span class="m-case__badge">拍</span>成品实拍</div>
+        </div>
+        <div class="m-case__body">
+          <div class="m-case__top">
+            <h3 class="m-case__title">示例 IP · 茶歇物语</h3>
+            <span class="m-case__year">2024</span>
+          </div>
+          <div class="m-case__sub">色纸 / 立牌 / 钥匙扣 · 4 品类成套</div>
+          <div class="m-case__craft">
+            <span class="m-case__chip">局部 UV</span>
+            <span class="m-case__chip">专色印刷</span>
+            <span class="m-case__chip">触感膜</span>
+          </div>
+          <p class="m-case__note">设计思路：以手绘字形与暖色专色建立系列辨识度，色纸用触感膜提升手感，钥匙扣做金属烤漆还原细节。</p>
+        </div>
+      </article>
+
+      <article class="m-case">
+        <div class="m-case__media">
+          <div class="m-case__shot"><span class="m-case__badge">稿</span>设计稿</div>
+          <div class="m-case__shot"><span class="m-case__badge">拍</span>成品实拍</div>
+        </div>
+        <div class="m-case__body">
+          <div class="m-case__top">
+            <h3 class="m-case__title">示例 IP · 深海回响</h3>
+            <span class="m-case__year">2019</span>
+          </div>
+          <div class="m-case__sub">徽章 / 挂件 / 包装 · 5 品类成套</div>
+          <div class="m-case__craft">
+            <span class="m-case__chip">烫金</span>
+            <span class="m-case__chip">击凸</span>
+            <span class="m-case__chip">逆向 UV</span>
+          </div>
+          <p class="m-case__note">设计思路：深蓝底色配烫金线条表现水下光感，包装与徽章共用一套图形规范，便于后续延展品类。</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 工艺与落地 -->
+    <section class="section">
+      <div class="m-sec-head">
+        <div>
+          <div class="m-sec-eyebrow">CRAFT &amp; PRODUCTION</div>
+          <h2 class="m-sec-title">工艺与落地</h2>
+        </div>
+        <span class="m-sec-note">设计稿到量产的完整对接</span>
+      </div>
+      <div class="m-craft__grid">
+        <div class="m-craft__item">
+          <div class="m-craft__k">PRINT</div>
+          <div class="m-craft__v">白墨 · 局部光油 · 专色 · 镭射膜</div>
+        </div>
+        <div class="m-craft__item">
+          <div class="m-craft__k">MATERIAL</div>
+          <div class="m-craft__v">亚克力 · 马口铁 · 铜版纸 · PET 片材</div>
+        </div>
+        <div class="m-craft__item">
+          <div class="m-craft__k">STRUCTURE</div>
+          <div class="m-craft__v">异形模切 · 双面 UV · 击凸 · 组装结构</div>
+        </div>
+        <div class="m-craft__item">
+          <div class="m-craft__k">COLOR</div>
+          <div class="m-craft__v">CMYK 四色 · Pantone 专色 · 色卡统一 · 打样对色</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常做的品类 -->
+    <section class="section">
+      <div class="m-sec-head">
+        <div>
+          <div class="m-sec-eyebrow">CATEGORIES</div>
+          <h2 class="m-sec-title">常做的品类</h2>
+        </div>
+        <span class="m-sec-note">成套开发 · 单品延展</span>
+      </div>
+      <div class="m-catwall">
+        <div class="m-catwall__item"><span class="m-catwall__n">01</span><span class="m-catwall__t">吧唧 / 徽章</span><span class="m-catwall__d">异形 · 白墨 · 镭射</span></div>
+        <div class="m-catwall__item"><span class="m-catwall__n">02</span><span class="m-catwall__t">亚克力立牌</span><span class="m-catwall__d">双面 UV · 底座 · 高清印刷</span></div>
+        <div class="m-catwall__item"><span class="m-catwall__n">03</span><span class="m-catwall__t">挂件</span><span class="m-catwall__d">镭射边 · 滴胶 · 五金配件</span></div>
+        <div class="m-catwall__item"><span class="m-catwall__n">04</span><span class="m-catwall__t">色纸</span><span class="m-catwall__d">专色 · 触感膜 · 烫金</span></div>
+        <div class="m-catwall__item"><span class="m-catwall__n">05</span><span class="m-catwall__t">钥匙扣</span><span class="m-catwall__d">金属烤漆 · 软胶 · 异形</span></div>
+        <div class="m-catwall__item"><span class="m-catwall__n">06</span><span class="m-catwall__t">包装</span><span class="m-catwall__d">套盒 · 吸塑 · 烫金击凸</span></div>
+      </div>
+    </section>
+
+    <!-- 求职 CTA -->
+    <section class="m-cta">
+      <h2 class="m-cta__title">想看更多，或聊聊合作？</h2>
+      <p class="m-cta__desc">目前正在找 IP 周边 / 谷子设计岗位，可发简历与完整作品集。</p>
+      <a class="btn btn--brand" href="contact.html">获取简历 PDF</a>
+    </section>
+
   </main>
 
-  <!-- 返回顶部 -->
+  <footer class="m-footer">
+    <span>© 2026 夏楚晨 · IP 周边设计</span>
+    <span>广州 · 可远程</span>
+  </footer>
+
   <button class="g-back-to-top" id="back-to-top" type="button" aria-label="返回顶部">↑</button>
 
   <script src="js/app.js"></script>

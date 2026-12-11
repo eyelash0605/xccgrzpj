@@ -16,76 +16,64 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
 
-  <!-- 导航栏 -->
   <nav class="g-nav g-nav--scrolled">
     <div class="g-nav__container">
-      <ul class="g-nav__list">
-        <li><a href="index.html" class="g-nav__item">关于我</a></li>
-        <li><a href="experience.html" class="g-nav__item">经历</a></li>
-        <li><a href="works.html" class="g-nav__item">作品</a></li>
-        <li><a href="contact.html" class="g-nav__item g-nav__item--active">联系</a></li>
-      </ul>
+      <a class="g-nav__brand" href="index.html"><span class="g-nav__mark">夏</span><span class="g-nav__brandname">XIA CHUCHEN</span></a>
+      <div class="g-nav__links">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品</a>
+        <a href="experience.html">经历</a>
+        <a class="is-active" href="contact.html">联系</a>
+      </div>
     </div>
   </nav>
 
-  <!-- 背景层 -->
-  <div class="g-bg-layer">
-    <div class="g-bg-image" id="home-bg"></div>
-  </div>
+  <main class="wrap">
 
-  <!-- 内容层 -->
-  <main class="g-content g-content--inner">
-    <div class="g-container">
-
-      <!-- 联系方式 -->
-      <section class="m-contact">
-        <div class="m-header g-fade-in">
-          <h2 class="m-title">联系方式</h2>
-          <p class="m-subtitle">期待与你的下一次合作</p>
+    <section class="section">
+      <div class="m-sec-head">
+        <div>
+          <div class="m-sec-eyebrow">CONTACT</div>
+          <h2 class="m-sec-title">联系我</h2>
         </div>
-        <div class="m-contact__content">
-          <!-- 联系信息 -->
-          <div class="m-contact__info">
-            <!-- 邮箱 -->
-            <div class="m-contact__item g-fade-in">
-              <div class="m-contact__icon">✉</div>
-              <div class="m-contact__body">
-                <p class="m-contact__label">电子邮箱</p>
-                <p class="m-contact__value" data-copy="1741513988@qq.com">1741513988@qq.com</p>
-                <button class="m-contact__copy" type="button" aria-label="复制邮箱">复制</button>
-              </div>
-            </div>
-            <!-- 电话 -->
-            <div class="m-contact__item g-fade-in g-fade-in--delay-1">
-              <div class="m-contact__icon">☎</div>
-              <div class="m-contact__body">
-                <p class="m-contact__label">联系电话</p>
-                <p class="m-contact__value" data-copy="17665618339">176-6561-8339</p>
-                <button class="m-contact__copy" type="button" aria-label="复制电话">复制</button>
-              </div>
-            </div>
-            <!-- 地址 -->
-            <div class="m-contact__item g-fade-in g-fade-in--delay-2">
-              <div class="m-contact__icon">⌂</div>
-              <div class="m-contact__body">
-                <p class="m-contact__label">所在地区</p>
-                <p class="m-contact__value">广东 · 佛山</p>
-              </div>
-            </div>
-          </div>
+        <span class="m-sec-note">求职中</span>
+      </div>
+      <div class="m-craft__grid">
+        <div class="m-craft__item">
+          <div class="m-craft__k">邮箱</div>
+          <div class="m-craft__v">1741513988@qq.com</div>
         </div>
-      </section>
+        <div class="m-craft__item">
+          <div class="m-craft__k">电话</div>
+          <div class="m-craft__v">176-6561-8339</div>
+        </div>
+        <div class="m-craft__item">
+          <div class="m-craft__k">微信</div>
+          <div class="m-craft__v">xiachuchen_design（添加请备注来意）</div>
+        </div>
+        <div class="m-craft__item">
+          <div class="m-craft__k">城市</div>
+          <div class="m-craft__v">广州 · 可远程</div>
+        </div>
+      </div>
+      <p class="m-intro__desc">您好，我是夏楚晨，专注 IP 周边与谷子设计，熟悉从图案绘制、成套规划到印刷打样与量产的落地流程。目前求职中，欢迎交流职位机会或项目合作。</p>
+      <a class="btn btn--brand" href="#">下载简历 PDF</a>
+    </section>
 
-    </div>
+    <section class="m-cta">
+      <h2 class="m-cta__title">欢迎聊聊</h2>
+      <p class="m-cta__desc">正在寻找 IP 周边 / 谷子设计师岗位，欢迎发送职位信息或作品需求。</p>
+      <a class="btn btn--brand" href="#">下载简历 PDF</a>
+    </section>
+
   </main>
 
-  <!-- 复制成功提示 -->
-  <div class="m-toast" id="copy-toast" role="status" aria-live="polite">已复制到剪贴板</div>
+  <footer class="m-footer"><span>© 2026 夏楚晨 · IP 周边设计</span><span>广州 · 可远程</span></footer>
 
-  <!-- 返回顶部 -->
   <button class="g-back-to-top" id="back-to-top" type="button" aria-label="返回顶部">↑</button>
 
   <script src="js/app.js"></script>

@@ -16,82 +16,38 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
+  <nav class="g-nav g-nav--scrolled"><div class="g-nav__container"><a class="g-nav__brand" href="index.html"><span class="g-nav__mark">夏</span><span class="g-nav__brandname">XIA CHUCHEN</span></a><div class="g-nav__links"><a href="index.html">首页</a><a href="works.html" class="is-active">作品</a><a href="experience.html">经历</a><a href="contact.html">联系</a></div></div></nav>
 
-  <!-- 导航栏 -->
-  <nav class="g-nav g-nav--scrolled">
-    <div class="g-nav__container">
-      <ul class="g-nav__list">
-        <li><a href="index.html" class="g-nav__item">关于我</a></li>
-        <li><a href="experience.html" class="g-nav__item">经历</a></li>
-        <li><a href="works.html" class="g-nav__item g-nav__item--active">作品</a></li>
-        <li><a href="contact.html" class="g-nav__item">联系</a></li>
-      </ul>
-    </div>
-  </nav>
+  <main class="wrap">
+    <section class="section">
+      <div class="m-sec-head"><div><div class="m-sec-eyebrow">SELECTED WORKS</div><h2 class="m-sec-title">作品展示</h2></div><span class="m-sec-note">5 套 · 2019–2026</span></div>
+      <div class="m-filter"><span class="m-filter__chip is-active">全部</span><span class="m-filter__chip">吧唧</span><span class="m-filter__chip">立牌</span><span class="m-filter__chip">挂件</span><span class="m-filter__chip">色纸</span><span class="m-filter__chip">包装</span></div>
 
-  <!-- 背景层 -->
-  <div class="g-bg-layer">
-    <div class="g-bg-image" id="works-bg"></div>
-  </div>
+      <article class="m-case"><div class="m-case__media"><div class="m-case__shot"><span class="m-case__badge">稿</span>设计稿</div><div class="m-case__shot"><span class="m-case__badge">拍</span>成品实拍</div></div><div class="m-case__body"><div class="m-case__top"><h3 class="m-case__title">示例 IP · 星轨系列</h3><span class="m-case__year">2024</span></div><div class="m-case__sub">吧唧 / 立牌 / 挂件 · 6 品类成套</div><div class="m-case__craft"><span class="m-case__chip">白墨起凸</span><span class="m-case__chip">镭射膜</span><span class="m-case__chip">异形模切</span></div><p class="m-case__note">设计思路：以轨道弧线与星点节奏统一角色轮廓，用镭射膜模拟星轨反光，成套陈列时形成连续视觉。</p></div></article>
 
-  <!-- 内容层 -->
-  <main class="g-content g-content--inner">
-    <div class="g-container">
+      <article class="m-case"><div class="m-case__media"><div class="m-case__shot"><span class="m-case__badge">稿</span>设计稿</div><div class="m-case__shot"><span class="m-case__badge">拍</span>成品实拍</div></div><div class="m-case__body"><div class="m-case__top"><h3 class="m-case__title">示例 IP · 盛夏祭典</h3><span class="m-case__year">2023</span></div><div class="m-case__sub">吧唧 / 色纸 / 包装 · 夏日限定 5 品类</div><div class="m-case__craft"><span class="m-case__chip">专色印刷</span><span class="m-case__chip">局部光油</span><span class="m-case__chip">触感膜</span></div><p class="m-case__note">设计思路：提取祭典灯笼与烟火色彩，采用高饱和专色还原夏日氛围，触感膜提升手持温度。</p></div></article>
 
-      <!-- 作品展示 -->
-      <section class="m-works">
-        <div class="m-header g-fade-in">
-          <h2 class="m-title">作品展示</h2>
-          <p class="m-subtitle">什么都做过一点点</p>
-        </div>
+      <article class="m-case"><div class="m-case__media"><div class="m-case__shot"><span class="m-case__badge">稿</span>设计稿</div><div class="m-case__shot"><span class="m-case__badge">拍</span>成品实拍</div></div><div class="m-case__body"><div class="m-case__top"><h3 class="m-case__title">示例 IP · 夜航</h3><span class="m-case__year">2022</span></div><div class="m-case__sub">挂件 / 立牌 / 色纸 · 夜光主题 4 品类</div><div class="m-case__craft"><span class="m-case__chip">夜光油墨</span><span class="m-case__chip">磨砂 PET</span><span class="m-case__chip">烫银</span></div><p class="m-case__note">设计思路：围绕航线与灯塔构建暗色叙事，夜光油墨在暗处呈现航线提示，烫银强化金属航海质感。</p></div></article>
 
-        <!-- 分类方块 -->
-        <div class="m-works__categories" id="works-categories">
-          <div class="m-works__category-card g-fade-in" data-category="brand">
-            <h3>平面设计</h3>
-            <p>logo/vi/海报/推图</p>
-          </div>
-          <div class="m-works__category-card g-fade-in g-fade-in--delay-1" data-category="ecommerce">
-            <h3>电商美工</h3>
-            <p>详情页 / 主图</p>
-          </div>
-          <div class="m-works__category-card g-fade-in g-fade-in--delay-2" data-category="poster">
-            <h3>衍生品设计</h3>
-            <p>徽章/亚克力立牌/钥匙扣/包装<br>印刷白墨/工艺设计</p>
-          </div>
-          <div class="m-works__category-card g-fade-in g-fade-in--delay-3" data-category="photo">
-            <h3>摄影</h3>
-            <p>摄影 / 后期</p>
-          </div>
-          <div class="m-works__category-card g-fade-in g-fade-in--delay-4" data-category="video">
-            <h3>视频</h3>
-            <p>剪辑/制作</p>
-          </div>
-        </div>
+      <article class="m-case"><div class="m-case__media"><div class="m-case__shot"><span class="m-case__badge">稿</span>设计稿</div><div class="m-case__shot"><span class="m-case__badge">拍</span>成品实拍</div></div><div class="m-case__body"><div class="m-case__top"><h3 class="m-case__title">示例 IP · 猫町</h3><span class="m-case__year">2021</span></div><div class="m-case__sub">吧唧 / 挂件 / 包装 · 街巷系列 6 品类</div><div class="m-case__craft"><span class="m-case__chip">马口铁浮雕</span><span class="m-case__chip">局部 UV</span><span class="m-case__chip">模切压痕</span></div><p class="m-case__note">设计思路：把街巷招牌与猫爪元素组合成可辨识符号，用浮雕和压痕还原老街质感。</p></div></article>
 
-        <!-- 瀑布流区域 -->
-        <div class="m-works__masonry" id="works-masonry">
-          <button class="m-works__back" id="works-back">← 返回</button>
-          <h3 class="m-works__masonry-title" id="masonry-title"></h3>
-          <div class="m-works__masonry-grid" id="masonry-grid"></div>
-        </div>
+      <article class="m-case"><div class="m-case__media"><div class="m-case__shot"><span class="m-case__badge">稿</span>设计稿</div><div class="m-case__shot"><span class="m-case__badge">拍</span>成品实拍</div></div><div class="m-case__body"><div class="m-case__top"><h3 class="m-case__title">示例 IP · 机械心</h3><span class="m-case__year">2019</span></div><div class="m-case__sub">立牌 / 色纸 / 包装 · 机甲主题 5 品类</div><div class="m-case__craft"><span class="m-case__chip">透明亚克力</span><span class="m-case__chip">丝网印白</span><span class="m-case__chip">金属吊件</span></div><p class="m-case__note">设计思路：以齿轮结构与线路分色拆解角色，透明亚克力叠层呈现机械内部层次。</p></div></article>
+    </section>
 
-        <!-- 图片预览遮罩 -->
-        <div class="m-works__preview" id="works-preview">
-          <button class="m-works__preview-close" aria-label="关闭">×</button>
-          <img class="m-works__preview-img" id="preview-img" src="" alt="">
-        </div>
+    <section class="section">
+      <div class="m-sec-head"><div><div class="m-sec-eyebrow">CRAFT &amp; PRODUCTION</div><h2 class="m-sec-title">工艺与落地</h2></div><span class="m-sec-note">4 项 · 打样到量产</span></div>
+      <div class="m-craft__grid"><div class="m-craft__item"><div class="m-craft__k">PRINT</div><div class="m-craft__v">白墨 · 局部光油 · 专色 · 镭射膜</div></div><div class="m-craft__item"><div class="m-craft__k">MATERIAL</div><div class="m-craft__v">马口铁 · 亚克力 · 触感膜 · 磨砂 PET</div></div><div class="m-craft__item"><div class="m-craft__k">STRUCTURE</div><div class="m-craft__v">异形模切 · 叠层立牌 · 压痕包装 · 吊件装配</div></div><div class="m-craft__item"><div class="m-craft__k">COLOR</div><div class="m-craft__v">CMYK 对色 · 专色校样 · 屏幕打样 · 量产色差控制</div></div></div>
+    </section>
 
-      </section>
-
-    </div>
+    <section class="m-cta"><h2 class="m-cta__title">对某个系列感兴趣？</h2><p class="m-cta__desc">可以聊聊工艺细节与完整案例。</p><a class="btn btn--brand" href="contact.html">联系我</a></section>
   </main>
 
-  <!-- 返回顶部 -->
-  <button class="g-back-to-top" id="back-to-top" type="button" aria-label="返回顶部">↑</button>
+  <footer class="m-footer"><span>© 2026 夏楚晨 · IP 周边设计</span><span>广州 · 可远程</span></footer>
 
+  <button class="g-back-to-top" id="back-to-top" type="button" aria-label="返回顶部">↑</button>
   <script src="js/app.js"></script>
 </body>
 </html>
