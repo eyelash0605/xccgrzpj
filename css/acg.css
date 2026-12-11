@@ -7,8 +7,13 @@
    ============================================ */
 
 :root {
-  --hk-accent:      #ff5a2e;               /* 单一信号橙（克制使用） */
-  --hk-accent-soft: rgba(255, 90, 46, .12);
+  /* 统一色板（与 variables.css 对齐，全站只有一个品牌色） */
+  --hk-ink:         #f3f3f5;
+  --hk-ink-2:       #a8a8b0;
+  --hk-ink-3:       #6e6e77;
+  --hk-accent:      #ff5a2e;               /* 唯一信号色（克制使用） */
+  --hk-accent-soft: rgba(255, 90, 46, .10);
+  --hk-accent-line: rgba(255, 90, 46, .34);
   --hk-line:        rgba(255, 255, 255, .13);
   --font-display: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", "Consolas", ui-monospace, monospace;
@@ -16,7 +21,7 @@
   --font-serif: var(--font-display);
 }
 
-/* ---------- 1. 背景：近黑 + 细网格 + 极淡信号光 ---------- */
+/* ---------- 1. 背景：近黑 + 细网格 + 单侧暖光（无第二色相） ---------- */
 .ambient::after {
   background-image:
     linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
@@ -26,11 +31,13 @@
   -webkit-mask-image: radial-gradient(ellipse at 58% 30%, #000 0%, transparent 76%) !important;
   mask-image: radial-gradient(ellipse at 58% 30%, #000 0%, transparent 76%) !important;
 }
+/* 只保留一束暖光 + 中性冷白余光，避免蓝紫青三色混杂 */
 .ambient::before {
   background:
-    radial-gradient(62vmax 50vmax at 90% 2%, rgba(255, 90, 46, .10), transparent 60%),
-    radial-gradient(46vmax 44vmax at -12% 92%, rgba(120, 150, 255, .07), transparent 66%),
-    radial-gradient(ellipse at 50% 38%, transparent 22%, rgba(3, 3, 5, .86) 100%) !important;
+    radial-gradient(58vmax 46vmax at 92% 4%, rgba(255, 90, 46, .085), transparent 62%),
+    radial-gradient(44vmax 40vmax at -10% 94%, rgba(255, 255, 255, .035), transparent 68%),
+    radial-gradient(ellipse at 50% 38%, transparent 24%, rgba(3, 3, 4, .88) 100%) !important;
+  filter: none !important;
 }
 
 /* 伪 3D 星尘画布：固定铺满，压在内容(z=1)之下，不拦截交互 */
@@ -76,14 +83,19 @@
   font-family: var(--font-display) !important;
   font-weight: 900 !important;
   letter-spacing: -.03em !important;
+  /* 关键：渐变裁切文字的填充区域只到行盒，行高必须 ≥ 字形高度，否则字被"截头去尾" */
+  line-height: 1.04 !important;
+  padding: .04em 0 .10em !important;
+  overflow: visible !important;
   background-image: none !important;
   background-image: linear-gradient(180deg, #ffffff 0%, #f4f4f6 60%, #cfcfd6 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
+  -webkit-box-decoration-break: clone;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   -webkit-text-stroke: 0 !important;
-  filter: drop-shadow(0 2px 26px rgba(180, 195, 255, .10)) !important;
+  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, .45)) !important;
   animation: atm-rise .55s cubic-bezier(.22, .68, .18, 1) both !important;
 }
 .m-intro__eyebrow {
@@ -96,10 +108,11 @@
   gap: 10px;
 }
 .m-intro__eyebrow::before {
-  content: '///' !important;
-  color: var(--hk-accent) !important;
-  font-size: 11px; letter-spacing: .1em;
+  content: '' !important;
+  width: 20px; height: 1px;
+  background: var(--hk-accent);
   margin: 0 !important; vertical-align: 0 !important;
+  flex: 0 0 20px;
 }
 .m-intro__role {
   font-family: var(--font-display) !important;
@@ -109,28 +122,43 @@
 }
 .m-intro__desc { font-family: var(--font-display) !important; color: var(--ink-2) !important; }
 
-/* ---------- 4. 区块标题：等宽引导 + 大编号 + 粗黑标题 ---------- */
+/* ---------- 4. 区块标题：短橙线起头 + 等宽编号 + 粗黑标题 ---------- */
 main.wrap { counter-reset: sec; }
 .section { counter-increment: sec; }
+
+/* 段落式标题：底边细线 + 左侧一小段橙线（本站的呼应记号，不用斜线） */
+.m-sec-head { position: relative; }
+.m-sec-head::before {
+  content: '';
+  position: absolute; left: 0; bottom: -1px;
+  width: 36px; height: 1px;
+  background: var(--hk-accent);
+}
+
 .m-sec-eyebrow {
   font-family: var(--font-mono) !important;
-  color: var(--ink-3) !important;
+  color: var(--hk-ink-3) !important;
   letter-spacing: .26em !important;
   text-transform: uppercase;
   display: inline-flex !important;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding-left: 0 !important;
 }
 .m-sec-eyebrow::before {
-  content: '///' !important; display: inline !important;
-  width: auto !important; height: auto !important;
-  background: none !important; color: var(--hk-accent) !important;
-  font-size: 10px; transform: none !important;
+  content: '' !important; display: block !important;
+  position: static !important;
+  width: 16px !important; height: 1px !important;
+  background: var(--hk-accent) !important;
+  transform: none !important;
 }
+/* 编号改为「细线 + 数字」，与标题同一基线的规格标记 */
 .m-sec-eyebrow::after {
-  content: ' / ' counter(sec, decimal-leading-zero);
+  content: counter(sec, decimal-leading-zero);
   color: var(--hk-accent) !important;
-  letter-spacing: .1em;
+  letter-spacing: .12em;
+  padding-left: 10px;
+  border-left: 1px solid var(--hk-line);
 }
 .m-sec-title {
   font-family: var(--font-display) !important;
@@ -147,22 +175,39 @@ main.wrap { counter-reset: sec; }
 }
 .m-case:hover::before { opacity: 1 !important; }
 .m-case:hover { box-shadow: none !important; }
-/* 右上角方框角标（直角） */
+/* 跟随鼠标的展柜光：中性白（原实现是紫色），避免第二色相 */
+.m-case::after {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(255, 255, 255, .055), transparent 62%) !important;
+}
+/* 导航方印的微光：橙光（原为蓝色 glow） */
+.g-nav__mark { box-shadow: 0 0 18px rgba(255, 90, 46, .32) !important; }
+/* 左上角规格编号（细橙线起头，与区块标题同一记号语言） */
 .m-case__media::before {
   content: ''; position: absolute; top: 10px; right: 10px; z-index: 3;
-  width: 24px; height: 24px;
-  border-top: 1px solid rgba(255, 255, 255, .4);
-  border-right: 1px solid rgba(255, 255, 255, .4);
+  width: 22px; height: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .22);
+  border-right: 1px solid rgba(255, 255, 255, .22);
   pointer-events: none;
 }
 .m-case__media::after {
-  content: 'NO.' counter(lot, decimal-leading-zero) !important;
-  top: 14px !important; right: 42px !important;
-  color: var(--ink-3) !important;
+  content: counter(lot, decimal-leading-zero) !important;
+  top: 12px !important; left: 12px !important; right: auto !important;
+  color: var(--hk-ink-3) !important;
   font-family: var(--font-mono) !important;
-  letter-spacing: .16em !important;
-  border: none !important; border-radius: 0 !important;
-  background: transparent !important; padding: 0 !important;
+  font-size: 11px !important;
+  letter-spacing: .12em !important;
+  padding-left: 8px !important;
+  border: none !important; border-left: 1px solid var(--hk-accent) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+/* 案例底版改用中性渐变（去掉残留的紫色光） */
+.m-case__shot {
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(255, 255, 255, .05), transparent 62%),
+    linear-gradient(160deg, #151517, #0a0a0b) !important;
 }
 .m-case__title {
   font-family: var(--font-display) !important;
@@ -213,6 +258,14 @@ main.wrap { counter-reset: sec; }
   color: var(--hk-accent) !important;
 }
 .m-catwall__t { font-family: var(--font-display) !important; font-weight: 600 !important; }
+/* 品类 / 工艺的悬停光统一成中性 + 一点橙，不再有紫色残光 */
+.m-catwall__item::after {
+  background: linear-gradient(135deg, rgba(255, 90, 46, .10), transparent 55%) !important;
+}
+.m-craft__item:hover {
+  background: linear-gradient(150deg, rgba(255, 90, 46, .06), var(--bg-1)) !important;
+  border-color: var(--hk-accent-line) !important;
+}
 .m-cta { border-top: 1px solid var(--hk-line) !important; }
 .m-cta__title { font-family: var(--font-display) !important; font-weight: 800 !important; letter-spacing: -.01em !important; }
 
@@ -227,6 +280,70 @@ main.wrap { counter-reset: sec; }
   border-radius: 0 !important;
   background: var(--hk-accent) !important;
   box-shadow: none !important;
+}
+
+/* ---------- 7.5 首屏个人规格栏（本站独有的身份记号） ---------- */
+.m-intro { position: relative; }
+.m-hero-rail { display: none; }
+
+@media (min-width: 1080px) {
+  .m-hero-rail {
+    display: flex;
+    position: absolute;
+    right: 0;
+    bottom: clamp(40px, 9vh, 96px);
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    width: 236px;
+  }
+  .m-hero-rail__item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--hk-line);
+  }
+  .m-hero-rail__item:first-child { border-top: 1px solid var(--hk-line); }
+  .m-hero-rail__k {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: .22em;
+    color: var(--hk-ink-3);
+  }
+  .m-hero-rail__v {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--hk-ink-2);
+    white-space: nowrap;
+  }
+  /* 方印：本站的落款记号（导航/首屏统一） */
+  .m-hero-rail__seal {
+    margin-top: 18px;
+    display: grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    border: 1px solid var(--hk-accent-line);
+    background: var(--hk-accent-soft);
+    color: var(--hk-accent);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
+
+/* 矮窗口（笔记本 13 寸常开 600~720 高）：收掉首屏上下留白并缩小字号，保证一屏看完 */
+@media (min-width: 1080px) and (max-height: 740px) {
+  .m-intro { padding-top: 84px !important; padding-bottom: 32px !important; }
+  .m-intro__name { font-size: clamp(56px, 9.2vw, 122px) !important; }
+  .m-intro__eyebrow { margin-bottom: 18px !important; }
+  .m-intro__desc { margin-bottom: 20px !important; }
+  .m-hero-rail { bottom: 20px; }
+  .m-hero-rail__seal { margin-top: 12px; width: 38px; height: 38px; font-size: 17px; }
 }
 
 /* ---------- 8. 手机端降级 ---------- */
