@@ -1,0 +1,48 @@
+/* img-fx.css — image loading skeleton: shimmer placeholder and fade-in on load */
+
+@keyframes imgShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes imgFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html.img-fx .m-hero-strip__item,
+html.img-fx .m-reel__item,
+html.img-fx .m-case__shot {
+  background-image: linear-gradient(100deg, #101012 20%, #1e1e22 42%, #101012 64%) !important;
+  background-size: 220% 100% !important;
+  background-repeat: no-repeat !important;
+  animation: imgShimmer 1.45s linear infinite;
+}
+
+html.img-fx .m-hero-strip__item.is-ready,
+html.img-fx .m-reel__item.is-ready,
+html.img-fx .m-case__shot.is-ready {
+  animation: none;
+}
+
+html.img-fx .m-hero-strip__item img,
+html.img-fx .m-reel__item img,
+html.img-fx .m-case__shot img {
+  opacity: 0;
+}
+
+html.img-fx .m-hero-strip__item img.is-loaded,
+html.img-fx .m-reel__item img.is-loaded,
+html.img-fx .m-case__shot img.is-loaded {
+  animation: imgFadeIn .5s ease both;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.img-fx .m-hero-strip__item,
+  html.img-fx .m-reel__item,
+  html.img-fx .m-case__shot { animation: none; }
+  html.img-fx .m-hero-strip__item img.is-loaded,
+  html.img-fx .m-reel__item img.is-loaded,
+  html.img-fx .m-case__shot img.is-loaded { animation: none; opacity: 1; }
+}

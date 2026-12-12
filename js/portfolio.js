@@ -88,10 +88,31 @@
     });
   }
 
+  function initImageFx() {
+    var imgs = document.querySelectorAll('.m-hero-strip__item img, .m-reel__item img, .m-case__shot img');
+    if (!imgs.length) return;
+
+    document.documentElement.classList.add('img-fx');
+    Array.prototype.forEach.call(imgs, function (img) {
+      var host = img.parentNode;
+      function done() {
+        img.classList.add('is-loaded');
+        if (host) host.classList.add('is-ready');
+      }
+      if (img.complete && img.naturalWidth > 0) {
+        done();
+        return;
+      }
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  }
+
   function start() {
     initCaseGlow();
     initReveal();
     initFilter();
+    initImageFx();
   }
 
   if (document.readyState === 'loading') {
