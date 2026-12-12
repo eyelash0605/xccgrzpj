@@ -1,8 +1,5 @@
-/* ============================================
-   布局样式 - 四层架构与页面布局
-   ============================================ */
+/* layout.css — stage / background / content layers, container, module grid, flex helpers */
 
-/* ---- 全屏舞台层 - 最外层容器 ---- */
 .g-stage {
   position: relative;
   width: var(--viewport-width);
@@ -11,7 +8,6 @@
   overflow: hidden;
 }
 
-/* ---- 背景层 - 承载背景装饰 ---- */
 .g-bg-layer {
   position: absolute;
   top: 0;
@@ -22,7 +18,6 @@
   pointer-events: none;
 }
 
-/* ---- 内容层 - 页面具体内容 ---- */
 .g-content-layer {
   position: relative;
   width: 100%;
@@ -30,12 +25,10 @@
   z-index: var(--z-content);
 }
 
-/* ---- 内页内容层 - 顶部留出导航高度 ---- */
 .g-content--inner {
   padding-top: 80px;
 }
 
-/* ---- 内容容器 - 限制最大宽度并居中 ---- */
 .g-container {
   width: 100%;
   max-width: var(--content-max-width);
@@ -43,7 +36,6 @@
   padding: 0 var(--space-lg);
 }
 
-/* ---- 页面模块 - 独立外层包裹 ---- */
 .g-section {
   position: relative;
   width: 100%;
@@ -54,17 +46,14 @@
   padding: var(--padding-top) 0;
 }
 
-/* ---- 短页面垂直居中 ---- */
 .g-section--centered {
   align-items: center;
 }
 
-/* ---- 长页面顶部对齐 ---- */
 .g-section--top {
   align-items: flex-start;
 }
 
-/* ---- 全局固定UI层 - 浮在所有内容之上 ---- */
 .g-ui-layer {
   position: fixed;
   top: 0;
@@ -75,33 +64,24 @@
   pointer-events: none;
 }
 
-/* ---- 全局UI层内的交互元素 ---- */
 .g-ui-layer > * {
   pointer-events: auto;
 }
 
-/* ============================================
-   模块内部布局 - 仅相对父容器定位
-   ============================================ */
-
-/* ---- 模块包裹器 ---- */
 .m-wrapper {
   width: 100%;
 }
 
-/* ---- 模块标题区 ---- */
 .m-header {
   margin-bottom: var(--space-xl);
 }
 
-/* ---- 模块主标题 ---- */
 .m-title {
   font-size: 48px;
   font-weight: var(--font-bold);
   margin-bottom: var(--space-sm);
 }
 
-/* ---- 模块副标题 ---- */
 .m-subtitle {
   font-size: 16px;
   font-weight: var(--font-light);
@@ -109,14 +89,9 @@
   letter-spacing: 0.1em;
 }
 
-/* ---- 模块内容区 ---- */
 .m-body {
-  /* 内容区样式 */
 }
 
-/* ============================================
-   Flexbox 辅助工具类
-   ============================================ */
 .g-flex { display: flex; }
 .g-flex-col { flex-direction: column; }
 .g-flex-center { align-items: center; justify-content: center; }
@@ -124,7 +99,6 @@
 .g-flex-wrap { flex-wrap: wrap; }
 .g-flex-1 { flex: 1; }
 
-/* ---- 网格布局辅助 ---- */
 .g-grid { display: grid; }
 .g-gap-sm { gap: var(--space-sm); }
 .g-gap-md { gap: var(--space-md); }

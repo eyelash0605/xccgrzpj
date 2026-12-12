@@ -1,0 +1,164 @@
+/* exp.css — experience page: timeline rows, card grids, inline duties, narrow-screen stacking */
+
+.exp-page .m-craft__grid {
+  display: block;
+  margin-top: 8px;
+}
+
+.exp-page .m-craft__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  column-gap: clamp(22px, 3.2vw, 52px);
+  align-items: start;
+  padding: 26px 0 27px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+.exp-page .m-craft__item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    var(--line-strong) 0%,
+    var(--line) 34%,
+    rgba(255, 255, 255, .045) 72%,
+    transparent 100%);
+  pointer-events: none;
+}
+
+.exp-page .m-craft__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--brand);
+  pointer-events: none;
+  transition: opacity .3s;
+  opacity: .75;
+}
+.exp-page .m-craft__item:hover::before { opacity: 1; }
+.exp-page .m-craft__item:last-child { border-bottom: 1px solid var(--line) !important; }
+
+.exp-page .m-craft__k {
+  grid-column: 1;
+  padding-top: 4px;
+  font-family: var(--font-latin) !important;
+  font-size: 11.5px !important;
+  font-weight: 500;
+  letter-spacing: .12em !important;
+  color: #90909a !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.exp-page .m-craft__v {
+  grid-column: 2;
+  min-width: 0;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: var(--ink) !important;
+}
+
+.exp-role {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+  letter-spacing: .005em;
+  transition: color .3s;
+}
+
+.exp-desc {
+  display: block;
+  margin-top: 9px;
+  max-width: 44em;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.92;
+  letter-spacing: .01em;
+  color: var(--ink-2);
+}
+.exp-page .m-craft__item:hover .exp-role { color: var(--brand-hi); }
+
+.exp-page .m-craft__grid:not(.exp-grid--cards) .m-craft__v:not(:has(.exp-role)) {
+  font-size: 15px !important;
+  font-weight: 600;
+  color: var(--ink) !important;
+}
+
+.exp-page .exp-grid--cards {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 64px);
+  border-bottom: 1px solid var(--line);
+}
+
+.exp-page .exp-grid--cards .m-craft__item {
+  display: block;
+  padding: 24px 0 26px !important;
+}
+
+.exp-page .exp-grid--cards .m-craft__item::after {
+  background: var(--line);
+}
+.exp-page .exp-grid--cards .m-craft__item::before { display: none; }
+.exp-page .exp-grid--cards .m-craft__item:last-child { border-bottom: 0 !important; }
+.exp-page .exp-grid--cards .m-craft__k {
+  padding-top: 0;
+  margin-bottom: 10px;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  letter-spacing: .02em !important;
+  color: var(--ink) !important;
+  white-space: normal;
+}
+.exp-page .exp-grid--cards .m-craft__v {
+  font-size: 14px !important;
+  line-height: 1.9 !important;
+  color: var(--ink-2) !important;
+}
+.exp-page .exp-grid--cards .exp-desc { margin-top: 0; font-size: 14px; }
+
+@media (min-width: 1000px) {
+  .exp-page .exp-grid--triple { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.exp-line { display: inline; }
+
+.exp-line:not(:last-child)::after { content: '；'; }
+
+@media (max-width: 860px) {
+  .exp-page .m-craft__item {
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+    padding: 20px 0 22px !important;
+  }
+  .exp-page .m-craft__k { padding-top: 0; font-size: 10.5px !important; }
+  .exp-page .m-craft__v { grid-column: 1; }
+  .exp-role { font-size: 14.5px; }
+  .exp-desc { margin-top: 7px; font-size: 13.5px; line-height: 1.85; }
+
+  .exp-desc .exp-line { display: block; position: relative; padding-left: 15px; margin-top: 4px; }
+  .exp-desc .exp-line::after { content: none !important; }
+  .exp-desc .exp-line::before {
+    content: ''; position: absolute; left: 2px; top: .72em;
+    width: 4px; height: 4px; border-radius: 50%; background: var(--brand);
+    opacity: .8;
+  }
+  .exp-page .exp-grid--cards { grid-template-columns: 1fr; }
+  .exp-page .exp-grid--cards .m-craft__item { padding: 18px 0 20px !important; }
+}
+
+@supports not selector(:has(*)) {
+  .exp-page .m-craft__grid:not(.exp-grid--cards) .m-craft__v { font-size: 14px !important; }
+}

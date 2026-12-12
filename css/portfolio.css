@@ -1,7 +1,4 @@
-/* ============================================
-   作品集改版组件（IP周边 / 谷子 · 求职向）
-   深色 + 电光蓝框架色，作品为主、UI 退后
-   ============================================ */
+/* portfolio.css — portfolio set: container, nav, buttons, hero, section heads, filters, case cards, craft, category wall, CTA */
 
 body {
   font-family: var(--font-sans);
@@ -10,11 +7,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---- 通用容器 ---- */
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
 .section { padding: clamp(56px, 9vw, 120px) 0; }
 
-/* ---- 导航（左 brand + 右链接） ---- */
 .g-nav__container {
   justify-content: space-between;
   max-width: var(--maxw);
@@ -36,7 +31,6 @@ body {
   background: var(--brand); border-radius: 2px;
 }
 
-/* ---- 按钮 ---- */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 13px; font-weight: 600; letter-spacing: .02em;
@@ -48,7 +42,6 @@ body {
 .btn--brand { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .btn--brand:hover { background: #2f49d6; color: #fff; }
 
-/* ---- 首屏定位 ---- */
 .m-intro { padding-top: calc(88px + clamp(40px, 8vw, 96px)); padding-bottom: clamp(40px, 7vw, 80px); }
 .m-intro__eyebrow { font-size: 12px; letter-spacing: .22em; color: var(--brand); margin-bottom: 18px; }
 .m-intro__name {
@@ -66,7 +59,6 @@ body {
   background: #38d16a; box-shadow: 0 0 0 3px rgba(56, 209, 106, .18);
 }
 
-/* ---- 区块标题 ---- */
 .m-sec-head {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
   margin-bottom: clamp(24px, 4vw, 44px); flex-wrap: wrap;
@@ -75,7 +67,6 @@ body {
 .m-sec-title { font-size: var(--fs-h2); font-weight: 800; letter-spacing: -.01em; }
 .m-sec-note { font-size: 12px; color: var(--ink-3); }
 
-/* ---- 筛选标签 ---- */
 .m-filter { display: flex; gap: 8px; flex-wrap: wrap; }
 .m-filter__chip {
   font-size: 12px; padding: 6px 14px; border-radius: var(--radius-sm);
@@ -83,9 +74,8 @@ body {
   transition: all .2s; cursor: pointer; background: transparent;
 }
 .m-filter__chip:hover { color: var(--ink); border-color: var(--line-strong); }
-.m-filter__chip.is-active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.m-filter__chip.is-active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 
-/* ---- 套系案例卡 ---- */
 .m-case {
   display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(18px, 3vw, 36px);
   padding: clamp(20px, 3vw, 32px);
@@ -115,13 +105,11 @@ body {
 .m-case__chip { font-size: 11px; padding: 3px 9px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink-2); }
 .m-case__note { font-size: 13px; line-height: 1.85; color: var(--ink-2); margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; }
 
-/* ---- 工艺模块 ---- */
 .m-craft__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .m-craft__item { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg-1); }
 .m-craft__k { font-size: 11px; letter-spacing: .14em; color: var(--brand); margin-bottom: 12px; }
 .m-craft__v { font-size: 13px; line-height: 1.9; color: var(--ink-2); }
 
-/* ---- 品类墙 ---- */
 .m-catwall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .m-catwall__item {
   position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-md);
@@ -134,21 +122,15 @@ body {
 .m-catwall__t { font-size: 18px; font-weight: 700; }
 .m-catwall__d { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
 
-/* ---- CTA / footer ---- */
 .m-cta { text-align: center; padding: clamp(48px, 8vw, 100px) 0; border-top: 1px solid var(--line); }
 .m-cta__title { font-size: clamp(26px, 4vw, 40px); font-weight: 800; margin-bottom: 14px; }
 .m-cta__desc { font-size: 14px; color: var(--ink-2); margin-bottom: 24px; }
 .m-footer {
   padding: 32px 0 48px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; text-align: center;
   font-size: 12px; color: var(--ink-3);
 }
 
-/* ============================================
-   响应式适配
-   ============================================ */
-
-/* ---- 平板：案例改单列，网格降为两列 ---- */
 @media (max-width: 900px) {
   .m-case { grid-template-columns: 1fr; }
   .m-case__media { min-height: 220px; }
@@ -156,7 +138,6 @@ body {
   .m-catwall { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ---- 手机 / 小屏平板 ---- */
 @media (max-width: 768px) {
   .g-nav { padding: 12px 0; }
   .g-nav__links { gap: 18px; }
@@ -167,7 +148,7 @@ body {
   .m-intro__desc { max-width: 100%; }
 
   .section { padding: 52px 0; }
-  /* 内页第一段要避开固定导航（首页 m-intro 已有自身内边距） */
+
   main.wrap > .section:first-child { padding-top: 84px; }
   .m-sec-head { align-items: flex-start; }
   .m-sec-note { width: 100%; }
@@ -175,11 +156,10 @@ body {
   .m-case__title { font-size: 18px; }
   .m-craft__item { padding: 18px; }
 
-  .m-footer { flex-direction: column; gap: 6px; }
+  .m-footer { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
   .g-back-to-top { right: 16px; bottom: 16px; width: 40px; height: 40px; font-size: 16px; }
 }
 
-/* ---- 窄屏手机 ---- */
 @media (max-width: 560px) {
   .g-nav__brandname { display: none; }
   .g-nav__links { gap: 14px; }
@@ -196,7 +176,6 @@ body {
 
   .m-sec-title { font-size: 22px; }
 
-  /* 筛选标签改为横向滑动，不折行 */
   .m-filter {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -206,7 +185,6 @@ body {
   }
   .m-filter__chip { flex: 0 0 auto; white-space: nowrap; padding: 6px 11px; }
 
-  /* 案例卡收紧 */
   .m-case { padding: 16px; border-radius: 10px; }
   .m-case + .m-case { margin-top: 16px; }
   .m-case__media { gap: 8px; min-height: 160px; }
@@ -220,7 +198,6 @@ body {
   .m-craft__grid { grid-template-columns: 1fr; gap: 10px; }
   .m-craft__item { padding: 16px; }
 
-  /* 品类墙：两列紧凑方块 */
   .m-catwall { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .m-catwall__item { aspect-ratio: 1 / 1; padding: 14px; }
   .m-catwall__n { margin-bottom: 4px; }
@@ -234,7 +211,6 @@ body {
   .m-footer { padding: 24px 0 36px; font-size: 11px; }
 }
 
-/* ---- 超窄屏（320–380px）：进一步压缩 ---- */
 @media (max-width: 380px) {
   .g-nav__links { gap: 12px; }
   .g-nav__links a { font-size: 12px; }
@@ -242,7 +218,6 @@ body {
   .m-case__media .m-case__shot { min-height: 150px; }
 }
 
-/* ---- 触屏设备：取消 hover 位移，避免点击后态残留 ---- */
 @media (hover: none) {
   .m-catwall__item:hover { transform: none; border-color: var(--line); }
   .m-case:hover { border-color: var(--line); }

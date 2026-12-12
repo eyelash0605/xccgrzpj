@@ -1,39 +1,61 @@
-/* ============================================
-   mobile-ui.css — 手机端交互层（米哈游系 App / 官网取向）
-   独立文件：删除本文件并从 HTML 移除引用即可完整回退
-   交互：底部 Tab 导航 + 毛玻璃 + 案例图横向吸附 + 点击反馈
-   桌面端：本文件规则全部不生效（只在 max-width 内生效）
-   ============================================ */
+/* mobile-ui.css — mobile shell: bottom tab bar, ripple, active glow, safe area, tap feedback */
 
-/* 底部 Tab 导航：默认隐藏，仅手机显示 */
 .m-tabbar { display: none; }
 
 @media (max-width: 768px) {
-  /* 顶部导航：手机只留品牌，链接交给底部 Tab */
-  .g-nav__links { display: none !important; }
-  .g-nav__container { justify-content: flex-start; }
+  .g-nav { display: none !important; }
 
-  /* ---- 底部 Tab：浮起的毛玻璃托盘（留边、圆角、胶囊激活态） ---- */
+  .m-intro { padding-top: 44px !important; }
+  main.wrap > .section:first-child { padding-top: 40px !important; }
+
   .m-tabbar {
     display: block;
     position: fixed;
-    left: 14px; right: 14px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 900;
-    background: rgba(13, 13, 15, .80);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    backdrop-filter: blur(22px) saturate(150%);
-    border: 1px solid rgba(255, 255, 255, .085);
-    border-radius: 16px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: linear-gradient(180deg, rgba(22, 22, 25, .95), rgba(10, 10, 12, .99));
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    backdrop-filter: blur(26px) saturate(165%);
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow:
+      0 -18px 40px -22px rgba(0, 0, 0, .95),
+      inset 0 1px 0 rgba(255, 255, 255, .07);
     overflow: hidden;
+    isolation: isolate;
+    transition: opacity .3s, box-shadow .3s;
+  }
+
+  .m-tabbar.is-scrolling {
+    opacity: .84;
+    box-shadow: 0 -8px 24px -20px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
+  }
+
+  .m-tabbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(86px 58px at var(--tab-glow, 50%) -6px,
+        var(--brand-hi),
+        rgba(var(--brand-rgb), .46) 44%,
+        rgba(var(--brand-rgb), 0) 76%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 5;
   }
   .m-tabbar__list {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
-    height: 62px;
-    padding: 6px;
+    height: 58px;
+    padding: 0 6px;
     box-sizing: border-box;
   }
   .m-tabbar__item {
@@ -42,36 +64,130 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    border-radius: 11px;
-    color: #74747d;
-    font-size: 9.5px;
-    letter-spacing: .16em;
+    gap: 5px;
+    border-radius: 16px;
+    color: #62626c;
+    font-size: 9px;
+    letter-spacing: .14em;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
-    transition: color .22s, background .22s, transform .12s;
+    touch-action: manipulation;
+    overflow: hidden;
+    transition: color .3s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .m-tabbar__item::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 2px;
+    width: 64px; height: 50px;
+    transform: translate(-50%, 6px) scale(.68);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(var(--brand-rgb), .32), rgba(var(--brand-rgb), 0) 70%);
+    opacity: 0;
+    transition: opacity .36s, transform .4s cubic-bezier(.2, .9, .25, 1);
+    pointer-events: none;
+    z-index: 0;
   }
   .m-tabbar__item svg {
-    width: 19px; height: 19px;
+    position: relative;
+    z-index: 2;
+    width: 20px; height: 20px;
     fill: none; stroke: currentColor;
-    stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round;
-    transition: stroke .22s;
+    stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    transition: stroke .3s, transform .36s cubic-bezier(.2, .9, .25, 1), filter .3s;
   }
-  /* 激活态：淡橙胶囊 + 白色文字 + 橙色图标 */
-  .m-tabbar__item.is-active {
-    color: #fff !important;
-    background: linear-gradient(180deg, rgba(255, 90, 46, .15), rgba(255, 90, 46, .05));
-    box-shadow: inset 0 0 0 1px rgba(255, 90, 46, .20);
+  .m-tabbar__item > span {
+    position: relative;
+    z-index: 2;
+    transition: letter-spacing .3s, color .3s;
   }
-  .m-tabbar__item.is-active svg { stroke: var(--brand); }
-  .m-tabbar__item:active { transform: scale(.94); }
 
-  /* 底部内容留白，避免被 Tab 遮挡 */
+  .m-tabbar__item::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: 4px;
+    width: 14px; height: 2px;
+    border-radius: 2px;
+    background: var(--brand);
+    box-shadow: 0 0 9px rgba(var(--brand-rgb), .75);
+    transform: translateX(-50%) scaleX(0);
+    opacity: 0;
+    transition: transform .36s cubic-bezier(.2, .9, .25, 1), opacity .28s;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .m-tabbar__item.is-active { color: #fff !important; }
+  .m-tabbar__item.is-active::before {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  .m-tabbar__item.is-active::after {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+  }
+  .m-tabbar__item.is-active svg {
+    stroke: var(--brand);
+    stroke-width: 1.85;
+    transform: translateY(-2px) scale(1.05);
+    filter: drop-shadow(0 0 7px rgba(var(--brand-rgb), .6));
+  }
+  .m-tabbar__item.is-active > span { letter-spacing: .06em; }
+
+  .m-tabbar__item > .m-tabbar__ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--brand-rgb), .62), rgba(var(--brand-rgb), .14) 45%, rgba(var(--brand-rgb), 0) 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 1;
+    animation: mTabRipple .58s cubic-bezier(.2, .7, .3, 1) forwards;
+  }
+  @keyframes mTabRipple {
+    0%   { transform: translate(-50%, -50%) scale(0);   opacity: .95; }
+    100% { transform: translate(-50%, -50%) scale(1);   opacity: 0; }
+  }
+
+  @keyframes mTabEnterGlow {
+    0%   { opacity: 0; transform: translate(-50%, 9px) scale(.5); }
+    55%  { opacity: 1; }
+    100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  }
+  @keyframes mTabEnterLine {
+    0%   { opacity: 0; transform: translateX(-50%) scaleX(0); }
+    35%  { opacity: 1; }
+    100% { opacity: 1; transform: translateX(-50%) scaleX(1); }
+  }
+  .m-tabbar__item.is-enter::before { animation: mTabEnterGlow .62s cubic-bezier(.2, .9, .25, 1) both; }
+  .m-tabbar__item.is-enter::after { animation: mTabEnterLine .62s cubic-bezier(.2, .9, .25, 1) both; }
+
+  @keyframes mTabPop {
+    0%   { transform: translateY(0)    scale(1); }
+    42%  { transform: translateY(-1.6px) scale(1.075); }
+    76%  { transform: translateY(0)    scale(.988); }
+    100% { transform: translateY(0)    scale(1); }
+  }
+  .m-tabbar__item.is-tapped svg {
+    animation: mTabPop .56s cubic-bezier(.33, .08, .18, 1);
+  }
+
+  @keyframes mTabUp {
+    0%   { transform: translateY(0) scale(1); }
+    34%  { transform: translateY(-4px) scale(1.03); }
+    68%  { transform: translateY(1px) scale(.99); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .m-tabbar__item.is-totop svg {
+    animation: mTabUp .54s cubic-bezier(.22, .9, .24, 1);
+  }
+  .m-tabbar__item.is-totop { color: var(--brand-hi); }
+
+  .m-tabbar__item:active svg { transform: translateY(0) scale(.94); }
+
   .m-footer {
-    padding-bottom: 84px !important;
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  /* ---- 案例图：两图并排（设计稿 / 成品实拍 同时可见，不再藏到屏外） ---- */
   .m-case__media {
     display: grid !important;
     grid-template-columns: 1fr 1fr;
@@ -90,15 +206,22 @@
   .m-case__shot span,
   .m-case__badge { font-size: 9px !important; }
 
-  /* ---- 点击缩放反馈（按钮/标签） ---- */
   .btn:active,
   .m-filter__chip:active,
   .m-catwall__item:active { transform: scale(.97); }
 
-  /* ---- 返回顶部按钮：底 Tab 之上 ---- */
-  .g-back-to-top { bottom: 74px !important; }
+  .g-back-to-top { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .m-tabbar__item, .m-tabbar__item svg { transition: none !important; }
+  .m-tabbar__item,
+  .m-tabbar__item svg,
+  .m-tabbar__item::before,
+  .m-tabbar__item::after { transition: none !important; }
+  .m-tabbar__item.is-tapped svg,
+  .m-tabbar__item.is-totop svg,
+  .m-tabbar__item.is-enter::before,
+  .m-tabbar__item.is-enter::after { animation: none !important; }
+  .m-tabbar__ripple { display: none !important; }
+  .m-tabbar { transition: none !important; }
 }

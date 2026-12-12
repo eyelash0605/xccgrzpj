@@ -1,29 +1,19 @@
-/* ============================================
-   主入口文件 - app.js
-   功能：初始化页面动画、表单提交、鼠标视差效果、作品瀑布流
-   ============================================ */
+/* app.js — parallax, magnetic text, mobile card touch, masonry, image preview, copy buttons, fade-in, back-to-top */
 
 (function() {
   'use strict';
 
-  /* ============================================
-     腾讯云 COS CDN 配置
-     ============================================ */
   const COS_CDN_BASE = 'https://grjltp-1305447954.cos.ap-guangzhou.myqcloud.com';
 
-  /* ============================================
-     鼠标视差效果 - 背景 + 四角
-     ============================================ */
   function initParallax() {
     const bgImage = document.querySelector('.g-bg-image, #home-bg');
     const corners = document.querySelectorAll('.g-corner');
-    
+
     if (!bgImage) return;
 
-    const sensitivity = 120; // 背景灵敏度
-    const cornerSensitivity = 160; // 四角灵敏度
+    const sensitivity = 120;
+    const cornerSensitivity = 160;
 
-    // PC端鼠标移动
     document.addEventListener('mousemove', function(e) {
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
@@ -33,7 +23,6 @@
       applyParallax(mouseX, mouseY, centerX, centerY);
     });
 
-    // 移动端触摸移动
     document.addEventListener('touchmove', function(e) {
       if (e.touches.length === 1) {
         const touch = e.touches[0];
@@ -43,7 +32,6 @@
       }
     });
 
-    // 触摸结束或鼠标离开时重置
     document.addEventListener('touchend', resetParallax);
     document.addEventListener('mouseleave', resetParallax);
 
@@ -67,57 +55,49 @@
     }
   }
 
-  /* ============================================
-     文字磁力拉扯效果 - 自动识别版本
-     ============================================ */
   function initMagneticText() {
-    const strength = 8; // 拉扯强度
-    
-    // 需要添加动画的元素选择器
+    const strength = 8;
+
     const targetSelectors = [
-      // 关于我页面
+
       '.m-hero__greeting',
       '.m-hero__name',
       '.m-hero__title',
       '.m-hero__desc',
-      // 经历页面
+
       '.m-title',
       '.m-subtitle',
       '.m-timeline__title',
       '.m-timeline__company',
       '.m-timeline__period',
-      // 作品页面
+
       '.m-works__category-card h3',
       '.m-works__category-card p',
-      // 联系页面
+
       '.m-contact__label',
       '.m-contact__value'
     ];
 
     targetSelectors.forEach(function(selector) {
       const containers = document.querySelectorAll(selector);
-      
+
       containers.forEach(function(container) {
-        // 保存原始文本内容
         const originalHTML = container.innerHTML;
         const isSmallText = selector === '.m-hero__desc';
-        
+
         container.innerHTML = '';
-        
-        // 逐字符处理原始HTML
+
         let charIndex = 0;
         for (let i = 0; i < originalHTML.length; i++) {
           const char = originalHTML[i];
-          
-          // 保留 <br> 标签
+
           if (originalHTML.substring(i, i + 4) === '<br>') {
             const br = document.createElement('br');
             container.appendChild(br);
             i += 3;
             continue;
           }
-          
-          // 跳过标签
+
           if (char === '<') {
             const tagEnd = originalHTML.indexOf('>', i);
             if (tagEnd !== -1) {
@@ -127,7 +107,7 @@
               continue;
             }
           }
-          
+
           const span = document.createElement('span');
           span.className = 'magnetic-char';
           if (isSmallText) {
@@ -140,21 +120,18 @@
           container.appendChild(span);
           charIndex++;
         }
-        
-        // 检测是否为移动端
+
         const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-        // 为每个字符添加事件
         const chars = container.querySelectorAll('.magnetic-char');
 
         if (isMobile) {
-          // 移动端：陀螺仪效果
           let gyroX = 0;
           let gyroY = 0;
 
           window.addEventListener('deviceorientation', function(e) {
-            gyroX = e.gamma || 0; // 左右倾斜 -90 ~ 90
-            gyroY = e.beta || 0;  // 前后倾斜 -180 ~ 180
+            gyroX = e.gamma || 0;
+            gyroY = e.beta || 0;
 
             chars.forEach(function(charEl) {
               const moveX = gyroX * 0.5;
@@ -169,7 +146,6 @@
             });
           });
         } else {
-          // PC端：鼠标移动触发
           chars.forEach(function(charEl) {
             charEl.addEventListener('mousemove', function(e) {
               const rect = charEl.getBoundingClientRect();
@@ -194,15 +170,11 @@
     });
   }
 
-  /* ============================================
-     移动端卡片触摸动画
-     ============================================ */
   function initMobileCardTouch() {
     const categoryCards = document.querySelectorAll('.m-works__category-card');
-    
-    // 检测是否为移动端
+
     const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    
+
     if (!isMobile) return;
 
     categoryCards.forEach(function(card) {
@@ -220,9 +192,6 @@
     });
   }
 
-  /* ============================================
-     花瓣网风格瀑布流功能
-     ============================================ */
   function initWorksMasonry() {
     const categories = document.getElementById('works-categories');
     const masonry = document.getElementById('works-masonry');
@@ -232,7 +201,6 @@
 
     if (!categories || !masonry) return;
 
-    // 作品数据（使用腾讯云 COS CDN）
     const worksData = {
       brand: {
         title: '平面设计',
@@ -266,7 +234,6 @@
     let loadedImages = 0;
     let totalImages = 0;
 
-    // 瀑布流布局算法
     function waterfallLayout() {
       const containerWidth = masonryGrid.offsetWidth;
       const columnWidth = (containerWidth - gap * (columnCount - 1)) / columnCount;
@@ -275,7 +242,6 @@
       const items = masonryGrid.querySelectorAll('.m-works__masonry-item');
 
       items.forEach(function(item) {
-        // 找到最短的列
         let minHeight = columnHeights[0];
         let minIndex = 0;
         for (let i = 1; i < columnCount; i++) {
@@ -285,7 +251,6 @@
           }
         }
 
-        // 设置位置
         const left = minIndex * (columnWidth + gap);
         const top = minHeight;
 
@@ -293,25 +258,21 @@
         item.style.left = left + 'px';
         item.style.top = top + 'px';
 
-        // 更新列高度
         const img = item.querySelector('img');
         const video = item.querySelector('video');
         if (img && img.complete && img.naturalWidth > 0) {
           const imgHeight = (columnWidth / img.naturalWidth) * img.naturalHeight;
           columnHeights[minIndex] += imgHeight + gap;
         } else if (video) {
-          // 视频默认16:9比例
           const videoHeight = (columnWidth / 16) * 9;
           columnHeights[minIndex] += videoHeight + gap;
         }
       });
 
-      // 设置容器高度
       const maxHeight = Math.max(...columnHeights) - gap;
       masonryGrid.style.height = maxHeight + 'px';
     }
 
-    // 点击分类方块
     const categoryCards = categories.querySelectorAll('.m-works__category-card');
     categoryCards.forEach(function(card) {
       card.addEventListener('click', function() {
@@ -321,7 +282,6 @@
         if (data) {
           masonryTitle.textContent = data.title;
 
-          // 清空并生成瀑布流项目
           masonryGrid.innerHTML = '';
           masonryGrid.style.height = 'auto';
           loadedImages = 0;
@@ -371,23 +331,19 @@
             masonryGrid.appendChild(div);
           });
 
-          // 切换显示
           categories.classList.add('hidden');
           masonry.classList.add('active');
 
-          // 等待图片加载完成后布局
           setTimeout(waterfallLayout, 100);
         }
       });
     });
 
-    // 返回按钮
     backBtn.addEventListener('click', function() {
       masonry.classList.remove('active');
       categories.classList.remove('hidden');
     });
 
-    // 窗口调整时重新布局
     window.addEventListener('resize', function() {
       if (masonry.classList.contains('active')) {
         waterfallLayout();
@@ -395,9 +351,6 @@
     });
   }
 
-  /* ============================================
-     图片预览功能
-     ============================================ */
   function initImagePreview() {
     const preview = document.getElementById('works-preview');
     const previewImg = document.getElementById('preview-img');
@@ -410,9 +363,8 @@
     let isDragging = false;
     let startX, startY;
     let lastTouchDistance = 0;
-    let isMobileTouch = false; // 标记移动端触摸
+    let isMobileTouch = false;
 
-    // 打开预览
     function openPreview(imgEl) {
       const imgSrc = imgEl.src;
       const imgAlt = imgEl.alt || '预览图片';
@@ -426,7 +378,6 @@
       updateTransform();
     }
 
-    // 关闭预览
     function closePreview() {
       preview.classList.remove('active');
       previewImg.src = '';
@@ -437,37 +388,33 @@
       updateTransform();
     }
 
-    // 更新transform
     function updateTransform() {
       previewImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
     }
 
-    // 点击图片 - PC端（移动端触摸后300ms内跳过）
     document.addEventListener('click', function(e) {
       if (isMobileTouch) return;
 
-      // 点击预览图片关闭
       if (e.target === previewImg) {
         closePreview();
         return;
       }
-      // 点击关闭按钮
+
       if (e.target.classList.contains('m-works__preview-close')) {
         closePreview();
         return;
       }
-      // 点击预览区域关闭
+
       if (e.target === preview) {
         closePreview();
         return;
       }
-      // 点击瀑布流图片打开
+
       if (e.target.tagName === 'IMG' && e.target.closest('.m-works__masonry-item')) {
         openPreview(e.target);
       }
     });
 
-    // 鼠标滚轮缩放 - PC端
     preview.addEventListener('wheel', function(e) {
       e.preventDefault();
       const delta = e.deltaY > 0 ? 0.9 : 1.1;
@@ -475,7 +422,6 @@
       updateTransform();
     });
 
-    // PC端拖动
     previewImg.addEventListener('mousedown', function(e) {
       if (scale > 1) {
         isDragging = true;
@@ -498,21 +444,19 @@
       previewImg.style.cursor = scale > 1 ? 'grab' : 'default';
     });
 
-    // 移动端：触摸打开预览
     document.addEventListener('touchend', function(e) {
       const target = e.target;
       isMobileTouch = true;
       setTimeout(function() { isMobileTouch = false; }, 300);
 
-      // 点击瀑布流图片打开预览
       if (target.tagName === 'IMG' && target.closest('.m-works__masonry-item')) {
         openPreview(target);
       }
-      // 点击关闭按钮
+
       if (target.classList.contains('m-works__preview-close')) {
         closePreview();
       }
-      // 点击预览区域关闭
+
       if (target === preview) {
         closePreview();
       }
@@ -545,7 +489,6 @@
       lastTouchDistance = 0;
     });
 
-    // ESC键关闭
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && preview.classList.contains('active')) {
         closePreview();
@@ -553,9 +496,6 @@
     });
   }
 
-  /* ============================================
-     一键复制联系方式
-     ============================================ */
   function initCopyButtons() {
     const copyButtons = document.querySelectorAll('.m-contact__copy');
     const toast = document.getElementById('copy-toast');
@@ -609,9 +549,6 @@
     });
   }
 
-  /* ============================================
-     元素入场动画 - IntersectionObserver
-     ============================================ */
   function initFadeIn() {
     const targets = document.querySelectorAll('.g-fade-in');
     if (!targets.length) return;
@@ -633,9 +570,6 @@
     targets.forEach(function(el) { observer.observe(el); });
   }
 
-  /* ============================================
-     返回顶部按钮
-     ============================================ */
   function initBackToTop() {
     const btn = document.getElementById('back-to-top');
     if (!btn) return;
@@ -656,44 +590,27 @@
     });
   }
 
-  /* ============================================
-     DOM 准备就绪
-     ============================================ */
   function onDOMReady() {
-    /* 初始化鼠标视差效果 */
     initParallax();
 
-    /* 初始化文字磁力拉扯效果 */
     initMagneticText();
 
-    /* 初始化移动端卡片触摸动画 */
     initMobileCardTouch();
 
-    /* 初始化作品瀑布流 */
     initWorksMasonry();
 
-    /* 初始化图片预览 */
     initImagePreview();
 
-    /* 初始化一键复制 */
     initCopyButtons();
 
-    /* 初始化入场动画 */
     initFadeIn();
 
-    /* 初始化返回顶部 */
     initBackToTop();
-
-    console.log('个人简历网页初始化完成');
   }
 
-  /* ============================================
-     启动应用
-     ============================================ */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', onDOMReady);
   } else {
     onDOMReady();
   }
-
 })();

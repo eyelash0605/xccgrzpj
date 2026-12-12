@@ -1,10 +1,4 @@
-/* ============================================
-   作品集氛围交互 — 配合 css/atmosphere.css
-   1. 展柜射灯跟随鼠标（rAF 节流，仅精确指针）
-   2. 滚动分层浮现（IntersectionObserver）
-   3. 筛选标签过滤案例
-   全部尊重 prefers-reduced-motion，触屏自动降级
-   ============================================ */
+/* portfolio.js — case spotlight, reveal on scroll, filters, progress */
 
 (function () {
   'use strict';
@@ -16,7 +10,6 @@
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  /* ---------- 1. 展柜射灯跟随 ---------- */
   function initCaseGlow() {
     if (reduced()) return;
     if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -44,7 +37,6 @@
     });
   }
 
-  /* ---------- 2. 滚动分层浮现 ---------- */
   function initReveal() {
     var els = Array.prototype.slice.call(
       document.querySelectorAll('.m-case, .m-craft__item, .m-catwall__item, .m-cta')
@@ -70,7 +62,6 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- 3. 筛选过滤 ---------- */
   function initFilter() {
     var filters = document.querySelectorAll('.m-filter');
     Array.prototype.forEach.call(filters, function (filter) {
@@ -97,7 +88,6 @@
     });
   }
 
-  /* ---------- 启动 ---------- */
   function start() {
     initCaseGlow();
     initReveal();
@@ -111,18 +101,14 @@
   }
 })();
 
-/* ============================================
-   顶部导航：向下滚动隐藏，向上滚动立即出现（腾讯式）
-   只在桌面端启用，手机端已有底部 Tab
-   ============================================ */
 (function () {
   var nav = document.querySelector('.g-nav');
   if (!nav) return;
 
   var lastY = window.pageYOffset || document.documentElement.scrollTop;
   var ticking = false;
-  var HIDE_AFTER = 120;   // 超过这个距离才允许隐藏，避免顶部抖动
-  var DELTA = 6;          // 滚动量阈值，过滤细碎抖动
+  var HIDE_AFTER = 120;
+  var DELTA = 6;
 
   function update() {
     var y = window.pageYOffset || document.documentElement.scrollTop;
@@ -138,11 +124,28 @@
     ticking = false;
   }
 
-  // 直接计算 + 60ms 节流：不依赖 rAF，滚动即生效
   window.addEventListener('scroll', function () {
     if (ticking) return;
     ticking = true;
     update();
     setTimeout(function () { ticking = false; }, 60);
   }, { passive: true });
+})();
+
+(function () {
+  var star = document.querySelector('.nav-star');
+  if (!star) return;
+  var root = document.documentElement;
+  var ticking = false;
+  function update() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    root.classList.toggle('is-star-hidden', y > 240);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    update();
+  }, { passive: true });
+  update();
 })();

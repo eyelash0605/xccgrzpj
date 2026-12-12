@@ -1,10 +1,5 @@
-/* ============================================
-   组件样式 - 全局UI组件与模块组件
-   ============================================ */
+/* components.css — nav, page backgrounds, magnetic text, corner frames, legacy modules, back-to-top, responsive */
 
-/* ============================================
-   全局导航组件 g-nav
-   ============================================ */
 .g-nav {
   position: fixed;
   top: 0;
@@ -77,9 +72,6 @@
   width: 100%;
 }
 
-/* ============================================
-   背景图片样式
-   ============================================ */
 .g-bg-image {
   position: fixed;
   top: 0;
@@ -100,7 +92,6 @@
   background-position: center center;
 }
 
-/* 关于我页面背景 */
 #about-bg {
   background-image: url('https://grjltp-1305447954.cos.ap-guangzhou.myqcloud.com/zyk/wy/hf2.png');
   background-size: cover;
@@ -108,7 +99,6 @@
   opacity: 0.21;
 }
 
-/* 经历页面背景 */
 #experience-bg {
   background-image: url('https://grjltp-1305447954.cos.ap-guangzhou.myqcloud.com/zyk/wy/hf3.png');
   background-size: cover;
@@ -116,23 +106,18 @@
   opacity: 0.15;
 }
 
-/* 作品页面背景 */
 #works-bg {
   background-image: url('https://grjltp-1305447954.cos.ap-guangzhou.myqcloud.com/zyk/wy/hf.png');
   background-size: cover;
   background-position: center center;
 }
 
-/* 背景和四角视差动画 */
 .g-bg-image,
 #home-bg,
 .g-corner {
   will-change: transform;
 }
 
-/* ============================================
-   文字交互动画 - 单字磁力拉扯效果
-   ============================================ */
 .magnetic-split {
   display: block;
 }
@@ -156,9 +141,6 @@
   letter-spacing: 3px;
 }
 
-/* ============================================
-   四角装饰
-   ============================================ */
 .g-corner {
   position: absolute;
   width: 100px;
@@ -242,9 +224,6 @@
   height: 40px;
 }
 
-/* ============================================
-   首页/关于我模块 m-hero
-   ============================================ */
 .m-hero {
   min-height: 100vh;
   display: flex;
@@ -291,9 +270,6 @@
   margin: 0 auto;
 }
 
-/* ============================================
-   经历模块 m-experience
-   ============================================ */
 .m-experience {
   padding: var(--padding-top) 0;
 }
@@ -362,9 +338,6 @@
   line-height: 1.8;
 }
 
-/* ============================================
-   作品模块 m-works
-   ============================================ */
 .m-works {
   padding: var(--padding-top) 0;
 }
@@ -410,14 +383,12 @@
   color: var(--color-muted);
 }
 
-/* 移动端触摸动画 */
 .m-works__category-card.touch-active {
   border-color: var(--color-text);
   background-color: rgba(76, 76, 76, 0.25);
   transform: scale(1.03);
 }
 
-/* 瀑布流区域 */
 .m-works__masonry {
   display: none;
 }
@@ -476,7 +447,6 @@
   display: block;
 }
 
-/* 图片预览 */
 .m-works__preview {
   position: fixed;
   top: 0;
@@ -528,9 +498,6 @@
   transform-origin: center center;
 }
 
-/* ============================================
-   联系方式模块 m-contact
-   ============================================ */
 .m-contact {
   padding: var(--padding-top) 0;
 }
@@ -581,7 +548,6 @@
   border-color: var(--color-text);
 }
 
-/* 复制成功提示 */
 .m-toast {
   position: fixed;
   bottom: 40px;
@@ -684,9 +650,6 @@
   color: var(--color-bg);
 }
 
-/* ============================================
-   动画类 - 元素进入动画
-   ============================================ */
 .g-fade-in {
   opacity: 0;
   transform: translateY(30px);
@@ -698,15 +661,11 @@
   transform: translateY(0);
 }
 
-/* 延迟动画 */
 .g-fade-in--delay-1 { transition-delay: 0.1s; }
 .g-fade-in--delay-2 { transition-delay: 0.2s; }
 .g-fade-in--delay-3 { transition-delay: 0.3s; }
 .g-fade-in--delay-4 { transition-delay: 0.4s; }
 
-/* ============================================
-   专业技能模块 m-skills
-   ============================================ */
 .m-skills {
   padding: var(--space-xl) 0 var(--space-xl);
 }
@@ -780,9 +739,6 @@
   opacity: var(--opacity-medium);
 }
 
-/* ============================================
-   返回顶部按钮
-   ============================================ */
 .g-back-to-top {
   position: fixed;
   right: 32px;
@@ -816,9 +772,6 @@
   border-color: var(--color-text);
 }
 
-/* ============================================
-   响应式适配
-   ============================================ */
 @media (max-width: 768px) {
   :root {
     --padding-top: 80px;
@@ -850,7 +803,6 @@
     display: flex !important;
   }
 
-  /* 移动端背景出血线 */
   .g-bg-image {
     top: -20px;
     left: -20px;
